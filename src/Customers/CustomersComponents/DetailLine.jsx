@@ -14,7 +14,7 @@ const DetailLine = ({ label, value, isDark }) => {
                 // bgcolor: isDark ? "rgba(30,41,59,0.7)" : "#ffffff",
                 p: 0.5,
                 borderBottom: "0.5px solid #716c6c3d",
-                fontFamily: "Bahnschrift",
+
             }}
         >
             <Typography
@@ -24,7 +24,7 @@ const DetailLine = ({ label, value, isDark }) => {
                     minWidth: 110,
                     fontWeight: 800,
                     fontSize: { xs: 10, sm: 16 },
-                    fontFamily: "Bahnschrift",
+
                 }}
             >
                 {label}
@@ -36,7 +36,7 @@ const DetailLine = ({ label, value, isDark }) => {
                     fontWeight: 800,
                     textAlign: "right",
                     fontSize: { xs: 12, sm: 16 },
-                    fontFamily: "Bahnschrift",
+
                 }}
             >
                 {value}

@@ -198,7 +198,7 @@ const VehicleDetailsCard = ({
                     fontWeight: 700,
                     color: colors.text,
                     letterSpacing: 0.2,
-                    fontFamily: "Bahnschrift",
+
                 }}
             >
                 {title}
@@ -237,7 +237,7 @@ const VehicleDetailsCard = ({
                         color: colors.secondary,
                         textTransform: "uppercase",
                         letterSpacing: 0.4,
-                        fontFamily: "Bahnschrift",
+
                     }}
                 >
                     {label}
@@ -257,7 +257,7 @@ const VehicleDetailsCard = ({
                         WebkitLineClamp: 2,
                         WebkitBoxOrient: "vertical",
                         overflow: "hidden",
-                        fontFamily: "Bahnschrift",
+
                     }}
                 >
                     {value}
@@ -339,7 +339,7 @@ const VehicleDetailsCard = ({
                             color: colors.secondary,
                             maxWidth: 300,
                             lineHeight: 1.6,
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         Search and select a customer to view their
@@ -402,7 +402,7 @@ const VehicleDetailsCard = ({
                                                 color: colors.text,
                                                 lineHeight: 1.4,
                                                 overflowWrap: "anywhere",
-                                                fontFamily: "Bahnschrift",
+
                                             }}
                                         >
                                             {vehicleTitle}
@@ -413,7 +413,7 @@ const VehicleDetailsCard = ({
                                                 fontSize: 11.5,
                                                 color: colors.secondary,
                                                 mt: 0.25,
-                                                fontFamily: "Bahnschrift",
+
                                             }}
                                         >
                                             Vehicle overview
@@ -462,7 +462,7 @@ const VehicleDetailsCard = ({
                                             textTransform: "uppercase",
                                             letterSpacing: 0.6,
                                             mb: 0.4,
-                                            fontFamily: "Bahnschrift",
+
                                         }}
                                     >
                                         Registration number
@@ -479,7 +479,7 @@ const VehicleDetailsCard = ({
                                             color: colors.text,
                                             lineHeight: 1.35,
                                             overflowWrap: "anywhere",
-                                            fontFamily: "Bahnschrift",
+
                                         }}
                                     >
                                         {selectedVehicle.registration_number ||
@@ -539,7 +539,7 @@ const VehicleDetailsCard = ({
                                         fontWeight: 700,
                                         color: colors.text,
                                         overflowWrap: "anywhere",
-                                        fontFamily: "Bahnschrift",
+
                                     }}
                                 >
                                     {customerName}
@@ -547,7 +547,7 @@ const VehicleDetailsCard = ({
                             </Box>
                         </Stack>
 
-                    
+
 
                     </Box>
 
@@ -634,7 +634,7 @@ const VehicleDetailsCard = ({
                                         color: colors.secondary,
                                         textTransform: "uppercase",
                                         letterSpacing: 0.4,
-                                        fontFamily: "Bahnschrift",
+
                                     }}
                                 >
                                     Address
@@ -648,7 +648,7 @@ const VehicleDetailsCard = ({
                                         color: colors.text,
                                         lineHeight: 1.55,
                                         overflowWrap: "anywhere",
-                                        fontFamily: "Bahnschrift",
+
                                     }}
                                 >
                                     {fullAddress}

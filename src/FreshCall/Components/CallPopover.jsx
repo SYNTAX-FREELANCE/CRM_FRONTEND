@@ -314,7 +314,7 @@ const CallPopover = ({
                 fontWeight: 900,
                 letterSpacing: 0.7,
                 color: isDark ? "#fff" : "#1e293b",
-                fontFamily: "Bahnschrift",
+
               }}
             >
               {label}
@@ -404,7 +404,7 @@ const CallPopover = ({
                   fontWeight: 700,
                   fontSize: "0.85rem",
                   color: isDark ? "#fff" : "#1e293b",
-                  fontFamily: "Bahnschrift",
+
                 }}
               >
                 {number || "-"}

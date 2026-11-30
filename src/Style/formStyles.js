@@ -2,7 +2,6 @@
 
 export const styles = {
     wrapper: {
-        fontFamily: "Arial, sans-serif",
         fontSize: "13px",
         backgroundColor: "#fbfcff",
         minHeight: "90vh",

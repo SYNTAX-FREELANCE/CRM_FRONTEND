@@ -39,8 +39,13 @@ const TopSalesExecutives = ({ data = [] }) => {
             sx={{
                 // p: 2.25,
                 borderRadius: 4,
-                bgcolor: isDark ? "rgba(30,41,59,0.7)" : "#fff",
-                border: isDark ? "1px solid rgba(255,255,255,0.1)" : `1px solid ${colors.border}`,
+                background: isDark
+                    ? "linear-gradient(110deg, #102c25 0%, #142f25 100%)"
+                    : "linear-gradient(110deg, #e8f5ed 0%, #dcefe3 100%)",
+                border: isDark
+                    ? "1px solid rgba(255,255,255,0.12)"
+                    : "1px solid rgba(255,255,255,0.85)",
+                boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
                 height: '100%',
                 display: "flex",
                 flexDirection: "column",
@@ -55,10 +60,10 @@ const TopSalesExecutives = ({ data = [] }) => {
                 sx={{ mb: 2, p: 2.25 }}
             >
                 <Box>
-                    <Typography sx={{ fontSize: { xs: 20, sm: 20, md: 18 }, fontWeight: 900, color: isDark ? "#f8fafc" : colors.ink }}>
+                    <Typography sx={{ fontSize: { xs: 20, sm: 20, md: 26 }, fontWeight: 900, color: isDark ? "#f8fafc" : colors.ink, }}>
                         Top Sales Executives
                     </Typography>
-                    <Typography sx={{ fontSize: { xs: 13, sm: 10 }, color: isDark ? "#94a3b8" : colors.muted }}>
+                    <Typography sx={{ fontSize: { xs: 13, sm: 10, }, color: isDark ? "#94a3b8" : colors.muted, }}>
                         Top 3 by completed calls and sold performance
                     </Typography>
                 </Box>

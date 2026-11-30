@@ -103,21 +103,21 @@ const ThejaswiQuotationPreviewModal = ({
             "Vehicle Category",
             formData.category_name ??
             formData.vehicle_category_name ??
-                formData.vehicle_category_id ??
-                "—",
+            formData.vehicle_category_id ??
+            "—",
         ],
         [
             "Vehicle Class",
             formData.class_name ??
             formData.vehicle_class_name ??
-                formData.vehicle_class_id ??
-                "—",
+            formData.vehicle_class_id ??
+            "—",
         ],
         [
             "Registration Number",
             formData.registration_number ??
-                quotation.registration_number ??
-                "—",
+            quotation.registration_number ??
+            "—",
         ],
         [
             "Registration Date",
@@ -197,8 +197,8 @@ const ThejaswiQuotationPreviewModal = ({
 
     const finalCoverTotal =
         option.cpa_premium != null ||
-        option.liability_premium != null ||
-        option.passenger_premium != null
+            option.liability_premium != null ||
+            option.passenger_premium != null
             ? coverTotal
             : savedCoverTotal;
 
@@ -425,8 +425,8 @@ const ThejaswiQuotationPreviewModal = ({
                     alignItems: "center",
                     justifyContent: "space-between",
                     gap: 2,
-                    position:'absolute',
-                    right:0
+                    position: 'absolute',
+                    right: 0
                 }}
             >
                 <IconButton
@@ -630,8 +630,7 @@ const ThejaswiQuotationPreviewModal = ({
                                                 sx={{
                                                     fontSize: 30,
                                                     fontWeight: 900,
-                                                    fontFamily:
-                                                        "Georgia,serif",
+
                                                     color: "#172f65",
                                                 }}
                                             >
@@ -1070,7 +1069,7 @@ const ThejaswiQuotationPreviewModal = ({
                                 </Typography>
                             </Box>
 
-                         
+
                         </Box>
 
                         {/* DISCLAIMER AND SIGNATURE */}
@@ -1127,7 +1126,7 @@ const ThejaswiQuotationPreviewModal = ({
                                 <Typography
                                     sx={{
                                         fontSize: 18,
-                                        fontFamily: "Georgia,serif",
+
                                         fontStyle: "italic",
                                         fontWeight: 700,
                                         color: "#172f65",

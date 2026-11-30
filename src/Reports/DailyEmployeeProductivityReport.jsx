@@ -17,7 +17,7 @@ import {
 } from "@mui/x-data-grid";
 
 import SearchIcon from "@mui/icons-material/Search";
-import FileDownloadIcon from "@mui/icons-material/FileDownload";
+// import FileDownloadIcon from "@mui/icons-material/FileDownload";
 import RefreshIcon from "@mui/icons-material/Refresh";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AssessmentIcon from "@mui/icons-material/Assessment";
@@ -125,44 +125,44 @@ const DailyEmployeeProductivityReport = () => {
         }
     };
 
-    const handleExportExcel = async () => {
-        if (!reportData.length) {
-            warningNotify("No data available to export");
-            return;
-        }
+    // const handleExportExcel = async () => {
+    //     if (!reportData.length) {
+    //         warningNotify("No data available to export");
+    //         return;
+    //     }
 
-        try {
-            setExportLoading(true);
+    //     try {
+    //         setExportLoading(true);
 
-            const response = await axioslogin.get(
-                `/lead-call-logs/export-daily-productivity-excel?fromDate=${startDate}&toDate=${endDate}`,
-                { responseType: "blob" }
-            );
+    //         const response = await axioslogin.get(
+    //             `/lead-call-logs/export-daily-productivity-excel?fromDate=${startDate}&toDate=${endDate}`,
+    //             { responseType: "blob" }
+    //         );
 
-            const blob = new Blob([response.data], {
-                type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            });
+    //         const blob = new Blob([response.data], {
+    //             type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    //         });
 
-            const url = window.URL.createObjectURL(blob);
-            const link = document.createElement("a");
+    //         const url = window.URL.createObjectURL(blob);
+    //         const link = document.createElement("a");
 
-            link.href = url;
-            link.download = `employee_productivity_${startDate}_to_${endDate}.xlsx`;
+    //         link.href = url;
+    //         link.download = `employee_productivity_${startDate}_to_${endDate}.xlsx`;
 
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
+    //         document.body.appendChild(link);
+    //         link.click();
+    //         link.remove();
 
-            window.URL.revokeObjectURL(url);
+    //         window.URL.revokeObjectURL(url);
 
-            successNotify("Productivity report downloaded successfully");
-        } catch (error) {
-            console.error("Productivity Excel export error:", error);
-            errorNotify("Failed to download productivity report");
-        } finally {
-            setExportLoading(false);
-        }
-    };
+    //         successNotify("Productivity report downloaded successfully");
+    //     } catch (error) {
+    //         console.error("Productivity Excel export error:", error);
+    //         errorNotify("Failed to download productivity report");
+    //     } finally {
+    //         setExportLoading(false);
+    //     }
+    // };
 
     const handleReset = () => {
         setStartDate(getFirstDayOfMonth());
@@ -450,7 +450,7 @@ const DailyEmployeeProductivityReport = () => {
                                 Search Report
                             </Button>
 
-                            {reportData.length > 0 && (
+                            {/* {reportData.length > 0 && (
                                 <Button
                                     color="success"
                                     startDecorator={
@@ -463,7 +463,7 @@ const DailyEmployeeProductivityReport = () => {
                                 >
                                     Export Excel
                                 </Button>
-                            )}
+                            )} */}
                         </Box>
                     </Grid>
                 </Grid>
@@ -644,14 +644,14 @@ const DailyEmployeeProductivityReport = () => {
                                         fontSize: "13px",
                                         backgroundColor: "transparent",
                                         color: isDark ? "#f8fafc" : undefined,
-                                        fontFamily: "Bahnschrift",
+
 
                                         "& .MuiDataGrid-columnHeaders": {
                                             background: tableHeaderBg,
                                             minHeight: "46px !important",
                                             maxHeight: "46px !important",
                                             borderBottom: `1px solid ${borderCol}`,
-                                            fontFamily: "Bahnschrift",
+
                                         },
 
                                         "& .MuiDataGrid-columnHeaderTitle": {
@@ -660,7 +660,7 @@ const DailyEmployeeProductivityReport = () => {
                                             fontSize: "12px",
                                             textTransform: "uppercase",
                                             letterSpacing: "0.4px",
-                                            fontFamily: "Bahnschrift",
+
                                         },
 
 
@@ -668,7 +668,7 @@ const DailyEmployeeProductivityReport = () => {
                                             borderBottom: `1px solid ${borderCol}`,
                                             color: isDark ? "#cbd5e1" : "#334155",
                                             outline: "none !important",
-                                            fontFamily: "Bahnschrift",
+
                                         },
 
                                         "& .MuiDataGrid-row:hover": {

@@ -180,7 +180,7 @@ const AddonsSection = ({
                                 color: isDark
                                     ? "#cbd5e1"
                                     : "#64748b",
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             No applicable add-ons found
@@ -193,7 +193,7 @@ const AddonsSection = ({
                                 color: isDark
                                     ? "#64748b"
                                     : "#94a3b8",
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             Add-ons will appear based on the selected
@@ -317,8 +317,7 @@ const AddonsSection = ({
                                                         : "#334155",
 
                                                     lineHeight: 1.3,
-                                                    fontFamily:
-                                                        "Bahnschrift",
+
                                                 }}
                                             >
                                                 {name}
@@ -341,8 +340,6 @@ const AddonsSection = ({
                                                             ? "#94a3b8"
                                                             : "#64748b",
 
-                                                        fontFamily:
-                                                            "Bahnschrift",
                                                         textTransform:
                                                             "uppercase",
                                                     }}
@@ -366,8 +363,7 @@ const AddonsSection = ({
                                                     sx={{
                                                         fontSize: "11px",
                                                         fontWeight: 600,
-                                                        fontFamily:
-                                                            "Bahnschrift",
+
 
                                                         color: isSelected
                                                             ? "#f95007"

@@ -287,7 +287,7 @@ const MotorVehicleCategorySelect = ({
                         color: primaryText,
                         lineHeight: 1.15,
                         letterSpacing: "-0.6px",
-                        fontFamily: "sans-serif",
+
                     }}
                 >
                     Select Your Vehicle
@@ -307,7 +307,7 @@ const MotorVehicleCategorySelect = ({
 
                         color: secondaryText,
                         lineHeight: 1.5,
-                        fontFamily: "sans-serif",
+
                         fontWeight: 400,
                     }}
                 >

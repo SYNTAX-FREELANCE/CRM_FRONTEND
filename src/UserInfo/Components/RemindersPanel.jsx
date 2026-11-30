@@ -132,7 +132,7 @@ const RemindersPanel = ({
                             >
                                 <Box sx={{ display: "flex", alignItems: "center", gap: 0.75, bgcolor: isDark ? "#334155" : "#f1f5f9", px: 1.25, py: 0.5, borderRadius: "6px" }}>
                                     <AccessTimeIcon style={{ fontSize: 12, color: isDark ? "#cbd5e1" : "#64748b" }} />
-                                    <Typography level="body-xs" sx={{ fontWeight: 800, color: isDark ? "#f8fafc" : "#475569", fontFamily: "monospace", fontSize: "11px" }}>
+                                    <Typography level="body-xs" sx={{ fontWeight: 800, color: isDark ? "#f8fafc" : "#475569", fontSize: "11px" }}>
                                         {evt.time}
                                     </Typography>
                                 </Box>

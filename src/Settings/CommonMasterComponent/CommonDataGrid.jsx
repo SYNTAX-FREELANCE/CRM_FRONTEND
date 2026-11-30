@@ -44,8 +44,8 @@ const CommonDataGrid = ({
                         (
                             <Chip
                                 sx={{
-                                    fontFamily: "Bahnschrift",
-                                    fontSize:10
+
+                                    fontSize: 10
                                 }}
                                 label={Number(params.value) === 1 ? "Active" : "Inactive"}
                                 size="small"
@@ -105,13 +105,13 @@ const CommonDataGrid = ({
                 sx={{
                     border: "1px solid #e5e7eb",
                     fontSize: "13px",
-                    fontFamily: "Bahnschrift",
+
 
                     "& .MuiDataGrid-columnHeaders": {
                         backgroundColor: "#f7f7f7",
                         minHeight: "36px !important",
                         maxHeight: "36px !important",
-                        fontFamily: "Bahnschrift",
+
                     },
 
                     "& .MuiDataGrid-columnHeader": {
@@ -121,18 +121,18 @@ const CommonDataGrid = ({
                     "& .MuiDataGrid-columnHeaderTitle": {
                         fontWeight: 600,
                         fontSize: "13px",
-                        fontFamily: "Bahnschrift",
+
                     },
 
                     "& .MuiDataGrid-cell": {
                         padding: "0 8px",
                         fontSize: "13px",
-                        fontFamily: "Bahnschrift",
+
                     },
 
                     "& .MuiDataGrid-footerContainer": {
                         minHeight: "40px",
-                        fontFamily: "Bahnschrift",
+
                     }
                 }}
             />

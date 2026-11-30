@@ -32,7 +32,6 @@ const ReminderAreaChartCard = ({ reminders }) => {
             height: 350,
             zoom: { enabled: false },
             toolbar: { show: false },
-            fontFamily: "inherit",
             background: "transparent",
         },
         dataLabels: { enabled: false },
@@ -161,7 +160,7 @@ const ReminderAreaChartCard = ({ reminders }) => {
                     />
                 </Stack>
 
-                <Box sx={{ width: "100%",  height: '100%' }}>
+                <Box sx={{ width: "100%", height: '100%' }}>
                     <ReactApexChart
                         options={options}
                         series={series}

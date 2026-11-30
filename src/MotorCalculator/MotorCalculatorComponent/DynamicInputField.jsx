@@ -170,7 +170,7 @@ const DynamicInputField = ({
             {isSelect && [
                 <MenuItem
                     sx={{
-                        fontFamily: "Bahnschrift",
+
                         backgroundColor: isDark
                             ? "#273449"
                             : "#fff",
@@ -206,7 +206,7 @@ const DynamicInputField = ({
                 ...options.map((item) => (
                     <MenuItem
                         sx={{
-                            fontFamily: "Bahnschrift",
+
                             backgroundColor: isDark
                                 ? "#273449"
                                 : "#fff",

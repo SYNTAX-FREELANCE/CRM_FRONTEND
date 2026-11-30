@@ -475,7 +475,7 @@ const VehicleCategoryHeader = ({
                                 textTransform: "uppercase",
                                 letterSpacing: "0.8px",
                                 mb: 0.2,
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             Vehicle Category
@@ -499,7 +499,7 @@ const VehicleCategoryHeader = ({
                                         : "#0f172a",
 
                                     lineHeight: 1.3,
-                                    fontFamily: "Bahnschrift",
+
                                 }}
                             >
                                 {category?.category_name ||

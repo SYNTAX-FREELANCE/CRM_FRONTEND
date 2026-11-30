@@ -345,7 +345,6 @@ const EmployeeDetails = () => {
                       linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e293b 100%)
                     `
                     : "#f8fafc",
-                fontFamily: "'Outfit', 'Inter', sans-serif",
                 overflowX: "hidden"
             }}
         >

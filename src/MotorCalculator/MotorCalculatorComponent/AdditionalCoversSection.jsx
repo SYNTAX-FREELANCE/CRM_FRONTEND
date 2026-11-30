@@ -91,7 +91,7 @@ const AdditionalCoversSection = ({
                                     ? "#f8fafc"
                                     : "#1e293b",
                                 lineHeight: 1.2,
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             Additional Covers
@@ -104,7 +104,7 @@ const AdditionalCoversSection = ({
                                 color: isDark
                                     ? "#94a3b8"
                                     : "#94a3b8",
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             Select additional protection available for this policy
@@ -185,7 +185,7 @@ const AdditionalCoversSection = ({
                                 color: isDark
                                     ? "#cbd5e1"
                                     : "#64748b",
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             No applicable covers found
@@ -198,7 +198,7 @@ const AdditionalCoversSection = ({
                                 color: isDark
                                     ? "#64748b"
                                     : "#94a3b8",
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             Additional covers will appear based on the
@@ -319,8 +319,7 @@ const AdditionalCoversSection = ({
                                                         : "#334155",
 
                                                     lineHeight: 1.3,
-                                                    fontFamily:
-                                                        "Bahnschrift",
+
                                                 }}
                                             >
                                                 {item.cover_name}
@@ -344,8 +343,7 @@ const AdditionalCoversSection = ({
                                                             ? "#94a3b8"
                                                             : "#64748b",
 
-                                                        fontFamily:
-                                                            "Bahnschrift",
+
                                                         textTransform:
                                                             "uppercase",
                                                     }}
@@ -374,8 +372,7 @@ const AdditionalCoversSection = ({
                                                             ? "#94a3b8"
                                                             : "#64748b",
 
-                                                        fontFamily:
-                                                            "Bahnschrift",
+
                                                         textTransform:
                                                             "uppercase",
                                                     }}
@@ -399,8 +396,7 @@ const AdditionalCoversSection = ({
                                                     sx={{
                                                         fontSize: "11px",
                                                         fontWeight: 600,
-                                                        fontFamily:
-                                                            "Bahnschrift",
+
 
                                                         color: isSelected
                                                             ? "#16a34a"
