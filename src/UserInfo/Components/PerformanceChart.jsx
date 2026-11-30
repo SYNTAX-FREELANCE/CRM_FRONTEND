@@ -67,7 +67,6 @@ const PerformanceChart = ({
                                 fontSize: "12px",
                                 fontWeight: 800,
                                 color: isDark ? "#f8fafc" : "#1e1b4b",
-                                fontFamily: "inherit",
                                 outline: "none",
                                 cursor: "pointer",
                                 width: "100%"
@@ -99,7 +98,6 @@ const PerformanceChart = ({
                                 fontSize: "12px",
                                 fontWeight: 800,
                                 color: isDark ? "#f8fafc" : "#1e1b4b",
-                                fontFamily: "inherit",
                                 outline: "none",
                                 cursor: "pointer",
                                 width: "100%"

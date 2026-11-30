@@ -68,12 +68,19 @@ const ExecutiveCard = ({
                 boxShadow: highlight
                     ? "0 18px 40px rgba(249,115,22,0.12)"
                     : (isDark ? "none" : "0 10px 26px rgba(15,23,42,0.06)"),
-                background: isDark ? "rgba(15,23,42,0.6)" : colors.bg,
+                background: highlight ? '#fac59dff' : isDark
+                    ? "linear-gradient(110deg, #102c25 0%, #142f25 100%)"
+                    : "linear-gradient(110deg, #e8f5ed 0%, #dcefe3 100%)",
                 transition: "transform .18s ease, box-shadow .18s ease",
                 "&:hover": {
                     transform: "translateY(-4px)",
                     boxShadow: "0 16px 32px rgba(15,23,42,0.10)",
                 },
+                border: highlight ?
+                    `ipx solid ${colors.orange}` :
+                    isDark
+                        ? "1px solid rgba(255,255,255,0.12)"
+                        : "1px solid rgba(255,255,255,0.85)",
             }}
 
         >
@@ -91,6 +98,7 @@ const ExecutiveCard = ({
                     color: highlight ? "#fff" : colors.blue,
                     fontWeight: 800,
                     fontSize: 14,
+
                 }}
             >
                 {rank}
@@ -104,7 +112,9 @@ const ExecutiveCard = ({
                             height: 46,
                             bgcolor: highlight ? colors.orange : colors.blue,
                             fontSize: 12,
-                            fontWeight: 600
+                            fontWeight: 600,
+
+
                         }}
 
                         src={`${axioslogin.defaults.baseURL}/employee/profile-photo/${empid}`}
@@ -122,7 +132,7 @@ const ExecutiveCard = ({
                     </Avatar>
 
                     <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography sx={{ fontSize: 13, fontWeight: 800, color: isDark ? "#f8fafc" : colors.ink }} noWrap>
+                        <Typography sx={{ fontSize: 15, fontWeight: 800, color: isDark ? "#f8fafc" : colors.ink, }} noWrap>
                             {name?.toUpperCase()}
                         </Typography>
 
@@ -130,11 +140,11 @@ const ExecutiveCard = ({
 
                             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, color: isDark ? "#94a3b8" : colors.muted }}>
                                 {/* <SellIcon sx={{ fontSize: 15, color: '#f0a308' }} /> */}
-                                <Typography sx={{ fontSize: 12.5, color: isDark ? "#f8fafc" : "#0f172a", fontWeight: 800 }}><strong style={{ fontSize: 14 }}>🎯 {sold}</strong> Captured</Typography>
+                                <Typography sx={{ fontSize: 12.5, color: isDark ? "#f8fafc" : "#0f172a", fontWeight: 800, }}><strong style={{ fontSize: 14, }}>🎯 {sold}</strong> Captured</Typography>
                             </Box>
                             <Box sx={{ display: "flex", alignItems: "center", gap: 0.5, color: isDark ? "#94a3b8" : colors.muted }}>
                                 {/* <PhoneInTalkIcon sx={{ fontSize: 15, color: "#1f2eff" }} /> */}
-                                <Typography sx={{ fontSize: 12.5, color: isDark ? "#f8fafc" : "#0f172a", fontWeight: 800 }}> <strong style={{ fontSize: 14 }}>☎️ {calls}</strong>Target</Typography>
+                                <Typography sx={{ fontSize: 12.5, color: isDark ? "#f8fafc" : "#0f172a", fontWeight: 800, }}> <strong style={{ fontSize: 14, }}>☎️ {calls}</strong> Target</Typography>
                             </Box>
 
                         </Stack>

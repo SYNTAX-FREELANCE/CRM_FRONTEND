@@ -50,7 +50,6 @@ const AttendanceLogs = ({
                             padding: "6px 12px",
                             borderRadius: "8px",
                             color: isDark ? "#f8fafc" : "#1e1b4b",
-                            fontFamily: "inherit",
                             outline: "none",
                             cursor: "pointer",
                             width: "100%",
@@ -95,7 +94,6 @@ const AttendanceLogs = ({
                                     sx={{
                                         fontWeight: 900,
                                         color: isDark ? "#34d399" : "#10b981",
-                                        fontFamily: "monospace",
                                         mt: 1,
                                         fontSize: { xs: "12px", sm: "14px" }
                                     }}
@@ -131,7 +129,6 @@ const AttendanceLogs = ({
                                     sx={{
                                         fontWeight: 900,
                                         color: isDark ? "#fb923c" : "#ea580c",
-                                        fontFamily: "monospace",
                                         mt: 1,
                                         fontSize: { xs: "12px", sm: "14px" }
                                     }}
@@ -184,7 +181,6 @@ const AttendanceLogs = ({
                             sx={{
                                 fontWeight: 900,
                                 color: isDark ? "#60a5fa" : "#2563eb",
-                                fontFamily: "monospace",
                                 fontSize: { xs: "16px", sm: "18px" }
                             }}
                         >

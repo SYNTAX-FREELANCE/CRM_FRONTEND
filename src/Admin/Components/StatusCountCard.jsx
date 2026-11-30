@@ -176,7 +176,7 @@ const StatusCountCard = ({
             >
                 <Typography
                     sx={{
-                        fontFamily: "Bahnschrift",
+
                         color: isDark ? "#CBD5E1" : "#64748b",
                         fontWeight: 800,
                         textTransform: "uppercase",
@@ -190,7 +190,7 @@ const StatusCountCard = ({
 
                 <Typography
                     sx={{
-                        fontFamily: "Bahnschrift",
+
                         fontWeight: 900,
                         fontSize: { xs: 27, sm: 30, md: 32 },
                         lineHeight: 1.2,

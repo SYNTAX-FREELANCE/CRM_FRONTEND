@@ -533,7 +533,7 @@ export default function FreshCallsWorkspace() {
                 width: "100%",
                 border: "none",
                 fontSize: "13px",
-                fontFamily: "Bahnschrift",
+
                 backgroundColor: "transparent",
                 "& .MuiDataGrid-columnHeaders": {
 
@@ -541,11 +541,11 @@ export default function FreshCallsWorkspace() {
                   minHeight: "44px !important",
                   maxHeight: "44px !important",
                   borderBottom: "1px solid rgba(226, 232, 240, 0.6)",
-                  fontFamily: "Bahnschrift",
+
                 },
                 "& .MuiDataGrid-columnHeader": {
                   padding: "0 12px",
-                  fontFamily: "Bahnschrift",
+
                 },
                 "& .MuiDataGrid-columnHeaderTitle": {
                   fontWeight: 800,
@@ -553,13 +553,13 @@ export default function FreshCallsWorkspace() {
                   fontSize: "12px",
                   textTransform: "uppercase",
                   letterSpacing: "0.5px",
-                  fontFamily: "Bahnschrift",
+
                 },
                 "& .MuiDataGrid-cell": {
                   padding: "12px 12px",
                   borderBottom: "1px solid rgba(226, 232, 240, 0.4)",
                   outline: "none !important",
-                  fontFamily: "Bahnschrift",
+
                 },
                 "& .MuiDataGrid-row": {
                   cursor: "pointer",
@@ -576,7 +576,7 @@ export default function FreshCallsWorkspace() {
                   WebkitBackdropFilter: "blur(8px)",
 
                   transition: "all 0.2s ease",
-                  fontFamily: "Bahnschrift",
+
 
                   "&:hover": {
                     background: isDark
@@ -591,7 +591,7 @@ export default function FreshCallsWorkspace() {
                 "& .MuiDataGrid-footerContainer": {
                   minHeight: "44px",
                   borderTop: "1px solid rgba(226, 232, 240, 0.6)",
-                  fontFamily: "Bahnschrift",
+
                   bgcolor: isDark ? "linear-gradient(110deg, #102c25 0%, #142f25 100%)" : "linear-gradient(110deg, #e8f5ed 0%, #dcefe3 100%)",
                 },
                 "& .MuiDataGrid-virtualScroller": {

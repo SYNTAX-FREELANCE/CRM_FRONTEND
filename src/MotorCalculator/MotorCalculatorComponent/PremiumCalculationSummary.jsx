@@ -952,7 +952,7 @@ const PremiumCalculationSummary = ({
                             fontSize: "14px",
                             fontWeight: 700,
                             color: isDark ? "#f8fafc" : "#1e293b",
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         Premium Calculation
@@ -963,7 +963,7 @@ const PremiumCalculationSummary = ({
                             mt: 0.25,
                             fontSize: "11px",
                             color: "#94a3b8",
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         Calculation summary
@@ -1004,7 +1004,7 @@ const PremiumCalculationSummary = ({
                             fontSize: "14px",
                             fontWeight: 700,
                             color: isDark ? "#f1f5f9" : "#334155",
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         Premium calculation not available
@@ -1017,7 +1017,7 @@ const PremiumCalculationSummary = ({
                             fontSize: "11px",
                             lineHeight: 1.6,
                             color: isDark ? "#94a3b8" : "#64748b",
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         Enter the required vehicle and policy details, then

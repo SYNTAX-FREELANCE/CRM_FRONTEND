@@ -36,7 +36,7 @@ export const PolicyClaimColumns = (
                             fontSize: 12,
                             fontWeight: 900,
                             color: headingColor,
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         {row.claim_number}
@@ -47,7 +47,7 @@ export const PolicyClaimColumns = (
                             fontSize: 11,
                             fontWeight: 700,
                             color: textColor,
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         {row.customer_name}
@@ -57,7 +57,7 @@ export const PolicyClaimColumns = (
                         sx={{
                             fontSize: 10,
                             color: textColor,
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         {row.registration_number} | {row.policy_number}
@@ -71,7 +71,7 @@ export const PolicyClaimColumns = (
             width: 110,
             sortable: false,
             renderCell: ({ value }) => (
-                <Typography sx={{ fontSize: 12, fontWeight: 700, color: textColor, fontFamily: "Bahnschrift", textTransform: 'uppercase' }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: textColor, textTransform: 'uppercase' }}>
                     {value || "-"}
                 </Typography>
             )
@@ -134,7 +134,7 @@ export const PolicyClaimColumns = (
                         fontSize: 12,
                         fontWeight: 800,
                         color: headingColor,
-                        fontFamily: "Bahnschrift",
+
                     }}
                 >
                     {value}
@@ -152,7 +152,7 @@ export const PolicyClaimColumns = (
                         fontSize: 12,
                         fontWeight: 800,
                         color: textColor,
-                        fontFamily: "Bahnschrift",
+
                     }}
                 >
                     {value || "-"}
@@ -170,7 +170,7 @@ export const PolicyClaimColumns = (
                         fontSize: 12,
                         fontWeight: 800,
                         color: textColor,
-                        fontFamily: "Bahnschrift",
+
                     }}
                 >
                     {value || "-"}
@@ -188,7 +188,7 @@ export const PolicyClaimColumns = (
                         fontSize: 11,
                         fontWeight: 800,
                         color: textColor,
-                        fontFamily: "Bahnschrift",
+
                     }}
                 >
                     {value || "-"}
@@ -201,7 +201,7 @@ export const PolicyClaimColumns = (
             minWidth: 110,
             flex: 0.7,
             renderCell: ({ value }) => (
-                <Typography sx={{ fontSize: 11, fontWeight: 700, color: textColor, fontFamily: "Bahnschrift", }}>
+                <Typography sx={{ fontSize: 11, fontWeight: 700, color: textColor, }}>
                     {renderDate(value)}
                 </Typography>
             ),
@@ -212,7 +212,7 @@ export const PolicyClaimColumns = (
             minWidth: 115,
             flex: 0.8,
             renderCell: ({ value }) => (
-                <Typography sx={{ fontSize: 12, fontWeight: 700, color: textColor, fontFamily: "Bahnschrift", }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: textColor, }}>
                     {renderDate(value)}
                 </Typography>
             ),
@@ -223,7 +223,7 @@ export const PolicyClaimColumns = (
             minWidth: 130,
             flex: 0.9,
             renderCell: ({ value }) => (
-                <Typography sx={{ fontSize: 12, fontWeight: 700, color: textColor, fontFamily: "Bahnschrift", textTransform: 'uppercase' }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: textColor, textTransform: 'uppercase' }}>
                     {value || "-"}
                 </Typography>
             ),
@@ -234,7 +234,7 @@ export const PolicyClaimColumns = (
             minWidth: 125,
             flex: 0.8,
             renderCell: ({ value }) => (
-                <Typography sx={{ fontSize: 14, fontWeight: 800, color: textColor, fontFamily: "Bahnschrift", }}>
+                <Typography sx={{ fontSize: 14, fontWeight: 800, color: textColor, }}>
                     {renderAmount(value)}
                 </Typography>
             ),
@@ -245,7 +245,7 @@ export const PolicyClaimColumns = (
             minWidth: 115,
             flex: 0.7,
             renderCell: ({ row }) => (
-                <Typography sx={{ fontSize: 12, fontWeight: 700, color: row?.claim_status_color, fontFamily: "Bahnschrift", textTransform: 'uppercase' }}>
+                <Typography sx={{ fontSize: 12, fontWeight: 700, color: row?.claim_status_color, textTransform: 'uppercase' }}>
                     {row.claim_status || "-"}
                 </Typography>
             )
@@ -270,7 +270,7 @@ export const PolicyClaimColumns = (
                             justifyContent: "center",
                             cursor: "pointer",
                             color: "#ff632f",
-                            fontFamily: "Bahnschrift",
+
                         }}
                     >
                         <VisibilityOutlinedIcon sx={{ fontSize: 19 }} />

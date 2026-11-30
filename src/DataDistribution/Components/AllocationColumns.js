@@ -187,7 +187,6 @@ export const AllocationColumns = (
                         sx={{
                             fontSize: 13,
                             color: isDark ? "#f8fafc" : "inherit",
-                            fontFamily: "Bahnschrift",
                         }}>{value}</Typography>
                 </Stack>
             ),

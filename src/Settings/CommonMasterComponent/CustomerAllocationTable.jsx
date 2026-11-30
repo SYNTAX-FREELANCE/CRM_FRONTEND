@@ -160,7 +160,7 @@ const CustomerAllocationTable = ({
             sx: {
                 maxHeight: 550,
                 bgcolor: isDark ? "#0f172a" : undefined,
-                fontFamily: "Bahnschrift",
+
             },
         },
 
@@ -175,7 +175,7 @@ const CustomerAllocationTable = ({
                 borderBottom: isDark
                     ? "1px solid rgba(255,255,255,0.1)"
                     : "1px solid #e5e7eb",
-                fontFamily: "Bahnschrift",
+
             },
         },
 
@@ -189,7 +189,7 @@ const CustomerAllocationTable = ({
                 borderBottom: isDark
                     ? "1px solid rgba(255,255,255,0.08)"
                     : undefined,
-                fontFamily: "Bahnschrift",
+
             },
         },
 
@@ -201,7 +201,7 @@ const CustomerAllocationTable = ({
                 "&:hover": {
                     backgroundColor: isDark ? "#1e293b" : "#f9fafb",
                 },
-                fontFamily: "Bahnschrift",
+
             },
         },
 
@@ -219,7 +219,7 @@ const CustomerAllocationTable = ({
                 {
                     color: isDark ? "#f8fafc" : undefined,
                 },
-                fontFamily: "Bahnschrift",
+
             },
         },
     });
@@ -260,7 +260,7 @@ const CustomerAllocationTable = ({
                                 fontSize: 13,
                                 fontWeight: 700,
                                 color: isDark ? "#f8fafc" : "#1f2937",
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             Expiry Date Range
@@ -270,7 +270,7 @@ const CustomerAllocationTable = ({
                             sx={{
                                 fontSize: 11,
                                 color: isDark ? "#94a3b8" : "#6b7280",
-                                fontFamily: "Bahnschrift",
+
                             }}
                         >
                             {filteredData.length} of {data.length} customers
@@ -302,10 +302,10 @@ const CustomerAllocationTable = ({
                             width: 160,
                             "& .MuiInputBase-root": {
                                 fontSize: 12,
-                                fontFamily: "Bahnschrift",
+
                             },
                             "& .MuiInputLabel-root": {
-                                fontFamily: "Bahnschrift",
+
                             },
                         }}
                     />
@@ -326,10 +326,10 @@ const CustomerAllocationTable = ({
                             width: 160,
                             "& .MuiInputBase-root": {
                                 fontSize: 12,
-                                fontFamily: "Bahnschrift",
+
                             },
                             "& .MuiInputLabel-root": {
-                                fontFamily: "Bahnschrift",
+
                             },
                         }}
                     />
@@ -342,7 +342,7 @@ const CustomerAllocationTable = ({
                         disabled={!expiryFrom && !expiryTo}
                         sx={{
                             textTransform: "none",
-                            fontFamily: "Bahnschrift",
+
                             minHeight: 40,
                         }}
                     >

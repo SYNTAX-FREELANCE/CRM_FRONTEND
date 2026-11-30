@@ -76,7 +76,7 @@ export const confirmNotify = (message) => {
         <div
           style={{
             padding: "8px 4px",
-            fontFamily: "inherit",
+            // fontFamily: "inherit",
           }}
         >
           <div
@@ -219,7 +219,7 @@ export const showNotificationToast = (notification) => {
           gap: "12px",
           alignItems: "flex-start",
           padding: "3px 2px",
-          fontFamily: "inherit",
+          // fontFamily: "inherit",
           width: "100%",
         }}
       >

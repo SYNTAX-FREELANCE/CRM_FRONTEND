@@ -17,8 +17,6 @@ import {
     EventAvailable,
     Schedule,
     ErrorOutline,
-    ExpandMore,
-    ExpandLess,
 } from "@mui/icons-material";
 import ReminderItem from "../../Employee/Component/ReminderItem";
 import ReminderCard from "../../Employee/Component/ReminderCard";
@@ -121,8 +119,9 @@ const DashboardRemindersCard = ({ remindersData }) => {
                     ? "linear-gradient(110deg, #10292cff 0%, #142f25 100%)"
                     : "linear-gradient(110deg, #e8f5ed 0%, #dcefe3 100%)",
                 border: isDark
-                    ? "1px solid rgba(74, 222, 128, 0.08)"
-                    : "1px solid rgba(22, 101, 52, 0.10)",
+                    ? "1px solid rgba(255,255,255,0.12)"
+                    : "1px solid rgba(255,255,255,0.85)",
+
                 boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
                 overflowY: 'scroll',
                 scrollbarWidth: "none",
@@ -144,6 +143,7 @@ const DashboardRemindersCard = ({ remindersData }) => {
                 //     : "1px solid rgba(22, 101, 52, 0.10)",
                 // boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
                 flex: "0 0 auto",
+
             }}>
                 <Box
                     sx={{
@@ -204,6 +204,7 @@ const DashboardRemindersCard = ({ remindersData }) => {
                             //     ? "1px solid rgba(74, 222, 128, 0.08)"
                             //     : "1px solid rgba(22, 101, 52, 0.10)",
                             // boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
+
                         }}
                     >
 

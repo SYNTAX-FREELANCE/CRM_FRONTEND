@@ -1293,8 +1293,7 @@ const MotorVehicleCalculator = () => {
                                         lineHeight:
                                             1.2,
 
-                                        fontFamily:
-                                            "Bahnschrift",
+
                                     }}
                                 >
                                     Vehicle & Policy Details
@@ -1313,8 +1312,7 @@ const MotorVehicleCalculator = () => {
                                                 ? "#94a3b8"
                                                 : "#94a3b8",
 
-                                        fontFamily:
-                                            "Bahnschrift",
+
                                     }}
                                 >
                                     Enter the required vehicle information

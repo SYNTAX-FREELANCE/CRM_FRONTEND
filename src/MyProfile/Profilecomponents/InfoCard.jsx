@@ -38,7 +38,7 @@ const InfoCard = ({
                     mt: 1,
                     fontWeight: 900,
                     color: valueColor,
-                    fontFamily: "monospace",
+
                     fontSize: "14px",
                 }}
             >

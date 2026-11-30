@@ -257,7 +257,7 @@ const UserRegistration = () => {
         </Typography>
 
         <Typography
-          level="body-md"
+          // level="body-md"
           sx={{
             textAlign: "center",
             color: "text.secondary",

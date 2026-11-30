@@ -73,7 +73,6 @@ const StatsCards = ({ TotalCount = [] }) => {
                                     color: isDark ? "#f8fafc" : "#1e1b4b",
                                     mt: 1.5,
                                     fontSize: { xs: "20px", sm: "22px", md: "26px" },
-                                    fontFamily: "monospace"
                                 }}
                             >
                                 {item.total_count}

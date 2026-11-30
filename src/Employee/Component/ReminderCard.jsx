@@ -19,11 +19,14 @@ const ReminderCard = ({ title, count, color, bg, icon, icons, active, onClick })
           ? "linear-gradient(110deg, #102c25 0%, #142f25 100%)"
           : "linear-gradient(110deg, #e8f5ed 0%, #dcefe3 100%)",
 
+
+
+
         border: active
           ? "1px solid rgba(74, 222, 128, 0.35)"
           : isDark
-            ? "1px solid rgba(74, 222, 128, 0.08)"
-            : "1px solid rgba(22, 101, 52, 0.10)",
+            ? "1px solid rgba(255,255,255,0.12)"
+            : "1px solid rgba(255,255,255,0.85)",
 
         boxShadow: active
           ? isDark

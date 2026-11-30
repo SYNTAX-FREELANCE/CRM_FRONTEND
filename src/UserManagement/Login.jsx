@@ -16,7 +16,6 @@ import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
 import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import VisibilityOffOutlinedIcon from "@mui/icons-material/VisibilityOffOutlined";
 import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
-import SupportAgentIcon from "@mui/icons-material/SupportAgent";
 import GroupOutlinedIcon from "@mui/icons-material/GroupOutlined";
 import TrendingUpIcon from "@mui/icons-material/TrendingUp";
 import PhoneAndroidIcon from "@mui/icons-material/PhoneAndroid";
@@ -28,6 +27,8 @@ import { useAuth } from "../Context/AuthContext";
 import { useTheme } from "@mui/material";
 import { useThemeMode } from "../Context/ThemeContext";
 import ThemeToggle from "../CommonComponents/ThemeToggle";
+
+import logo from '../assets/loginimages/companylogo.png'
 
 const Login = () => {
 
@@ -129,7 +130,6 @@ const Login = () => {
                 overflow: "hidden",
                 position: "relative",
                 bgcolor: isDark ? "#0f172a" : "#e7f2eb",
-                fontFamily: "'Poppins', sans-serif",
             }}
         >
 
@@ -190,18 +190,20 @@ const Login = () => {
                                 alignItems: "center",
                                 justifyContent: "center",
                                 boxShadow: "0 5px 15px rgba(0,0,0,0.15)",
+                                overflow: "hidden",
                             }}
                         >
-                            <Typography
+                            <Box
+                                component="img"
+                                src={logo}
+                                alt="Logo"
                                 sx={{
-                                    fontSize: 28,
-                                    fontWeight: 900,
-                                    color: "#f47721",
-                                    lineHeight: 1,
+                                    width: "100%",
+                                    height: "100%",
+                                    objectFit: "contain",
+                                    padding: "5px",
                                 }}
-                            >
-                                T
-                            </Typography>
+                            />
                         </Box>
 
                         <Typography

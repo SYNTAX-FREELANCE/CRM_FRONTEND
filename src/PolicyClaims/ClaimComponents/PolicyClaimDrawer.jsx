@@ -24,7 +24,7 @@ import { usePolicyClaimStatusMaster } from "../../CommonCode/useQuery";
 import { axioslogin } from "../../Connection/axios";
 import { errorNotify, successNotify } from "../../constant/Constant";
 
-const FONT = "Bahnschrift";
+
 
 const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
     const { data: statuses = [] } = usePolicyClaimStatusMaster();
@@ -93,7 +93,7 @@ const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
         <Box sx={{ minWidth: 0 }}>
             <Typography
                 sx={{
-                    fontFamily: FONT,
+
                     fontSize: 10,
                     fontWeight: 700,
                     color: "text.secondary",
@@ -107,7 +107,7 @@ const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
 
             <Typography
                 sx={{
-                    fontFamily: FONT,
+
                     fontSize: 13,
                     fontWeight: 700,
                     color: "text.primary",
@@ -123,7 +123,7 @@ const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
     const SectionTitle = ({ children }) => (
         <Typography
             sx={{
-                fontFamily: FONT,
+
                 fontSize: 13,
                 fontWeight: 800,
                 color: "text.primary",
@@ -154,7 +154,7 @@ const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
                 sx: {
                     width: { xs: "100%", sm: 480, md: 520 },
                     maxWidth: "100%",
-                    fontFamily: FONT,
+
                 },
             }}
         >
@@ -163,18 +163,18 @@ const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
                     height: "100%",
                     display: "flex",
                     flexDirection: "column",
-                    fontFamily: FONT,
+
                     "& .MuiTypography-root": {
-                        fontFamily: FONT,
+
                     },
                     "& .MuiButton-root": {
-                        fontFamily: FONT,
+
                     },
                     "& .MuiInputBase-root": {
-                        fontFamily: FONT,
+
                     },
                     "& .MuiMenuItem-root": {
-                        fontFamily: FONT,
+
                     },
                 }}
             >
@@ -258,7 +258,7 @@ const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
                                     "Unknown"
                                 }
                                 sx={{
-                                    fontFamily: FONT,
+
                                     fontWeight: 700,
                                     fontSize: 11,
                                     color:
@@ -272,7 +272,7 @@ const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
                         </Stack>
 
                         <FormControl fullWidth size="small">
-                            <InputLabel sx={{ fontFamily: FONT }}>
+                            <InputLabel sx={{}}>
                                 Change Status
                             </InputLabel>
 
@@ -282,13 +282,13 @@ const PolicyClaimDrawer = ({ open, onClose, claim, refetch }) => {
                                 onChange={(e) =>
                                     setSelectedStatusId(e.target.value)
                                 }
-                                sx={{ fontFamily: FONT }}
+                                sx={{}}
                                 MenuProps={{
                                     PaperProps: {
                                         sx: {
-                                            fontFamily: FONT,
+
                                             "& .MuiMenuItem-root": {
-                                                fontFamily: FONT,
+
                                             },
                                         },
                                     },

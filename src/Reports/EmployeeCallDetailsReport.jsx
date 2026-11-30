@@ -139,44 +139,44 @@ const EmployeeCallDetailsReport = () => {
         }
     };
 
-    const handleExportExcel = async () => {
-        if (!reportData.length) {
-            warningNotify("No call records available to export");
-            return;
-        }
+    // const handleExportExcel = async () => {
+    //     if (!reportData.length) {
+    //         warningNotify("No call records available to export");
+    //         return;
+    //     }
 
-        try {
-            setExportLoading(true);
+    //     try {
+    //         setExportLoading(true);
 
-            const response = await axioslogin.get(
-                `/lead-call-logs/export-employee-call-details-excel?userId=${encodeURIComponent(userId)}&fromDate=${startDate}&toDate=${endDate}`,
-                { responseType: "blob" }
-            );
+    //         const response = await axioslogin.get(
+    //             `/lead-call-logs/export-employee-call-details-excel?userId=${encodeURIComponent(userId)}&fromDate=${startDate}&toDate=${endDate}`,
+    //             { responseType: "blob" }
+    //         );
 
-            const blob = new Blob([response.data], {
-                type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-            });
+    //         const blob = new Blob([response.data], {
+    //             type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    //         });
 
-            const url = window.URL.createObjectURL(blob);
-            const link = document.createElement("a");
+    //         const url = window.URL.createObjectURL(blob);
+    //         const link = document.createElement("a");
 
-            link.href = url;
-            link.download = `employee_call_details_${userId}_${startDate}_to_${endDate}.xlsx`;
+    //         link.href = url;
+    //         link.download = `employee_call_details_${userId}_${startDate}_to_${endDate}.xlsx`;
 
-            document.body.appendChild(link);
-            link.click();
-            link.remove();
+    //         document.body.appendChild(link);
+    //         link.click();
+    //         link.remove();
 
-            window.URL.revokeObjectURL(url);
+    //         window.URL.revokeObjectURL(url);
 
-            successNotify("Employee call details downloaded successfully");
-        } catch (error) {
-            console.error("Employee call Excel export error:", error);
-            errorNotify("Failed to download employee call details");
-        } finally {
-            setExportLoading(false);
-        }
-    };
+    //         successNotify("Employee call details downloaded successfully");
+    //     } catch (error) {
+    //         console.error("Employee call Excel export error:", error);
+    //         errorNotify("Failed to download employee call details");
+    //     } finally {
+    //         setExportLoading(false);
+    //     }
+    // };
 
     const handleReset = () => {
         setUserId("");
@@ -456,7 +456,7 @@ const EmployeeCallDetailsReport = () => {
                                 Search Report
                             </Button>
 
-                            {reportData.length > 0 && (
+                            {/* {reportData.length > 0 && (
                                 <Button
                                     color="success"
                                     startDecorator={
@@ -469,7 +469,7 @@ const EmployeeCallDetailsReport = () => {
                                 >
                                     Export Excel
                                 </Button>
-                            )}
+                            )} */}
                         </Box>
                     </Grid>
                 </Grid>

@@ -52,7 +52,7 @@ const ReusableTopBar = ({
                     {LeftIcon && <LeftIcon sx={{ color: 'black' }} />}
 
                     <Typography
-                        level="body-md"
+                        // level="body-md"
                         sx={{
                             fontWeight: 800,
                             fontSize: 26,
@@ -75,7 +75,10 @@ const ReusableTopBar = ({
             <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
                 <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5 }}>
                     <PersonIcon sx={{ fontSize: 16 }} />
-                    <Typography level="body-md" sx={{ fontWeight: 600 }}>
+                    <Typography
+
+                        // level="body-md"
+                        sx={{ fontWeight: 600 }}>
                         {userName}
                     </Typography>
                 </Box>
