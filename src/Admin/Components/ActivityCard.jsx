@@ -1,10 +1,11 @@
+
 import React, { memo } from "react";
 import { Avatar, Box, Typography, useTheme } from "@mui/material";
 import { format } from "date-fns";
 
 const ActivityCard = ({ activity, icon, color, bgcolor }) => {
   const theme = useTheme();
-  const isDark = theme.palette.mode === 'dark';
+  const isDark = theme.palette.mode === "dark";
 
   return (
     <Box
@@ -14,15 +15,30 @@ const ActivityCard = ({ activity, icon, color, bgcolor }) => {
         mb: 2,
         p: 2,
         borderRadius: 3,
-        bgcolor: isDark ? "rgba(15,23,42,0.6)" : "#fff",
-        border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(229,231,235,0.5)",
-        transition: "0.2s",
+
+        background: isDark
+          ? "linear-gradient(110deg, #172B43 0%, #1C3552 100%)"
+          : "linear-gradient(110deg, #faffefff 0%, #DBEAFE 100%)",
+
+        border: isDark
+          ? "1px solid rgba(96, 165, 250, 0.12)"
+          : "1px solid rgba(191, 219, 254, 0.8)",
+
+        boxShadow: isDark
+          ? "0 8px 25px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.07)"
+          : "0 8px 25px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.85)",
+
+        backdropFilter: "blur(8px)",
+        WebkitBackdropFilter: "blur(8px)",
+
+        transition: "all 0.25s ease",
         cursor: "pointer",
 
         "&:hover": {
-          bgcolor: isDark ? "rgba(30,41,59,0.8)" : "#f8fafc",
-          transform: "translateX(4px)",
-          boxShadow: isDark ? "0 8px 20px rgba(0,0,0,0.5)" : "0 8px 20px rgba(37,99,235,.15)",
+          transform: "translateY(-2px)",
+          boxShadow: isDark
+            ? "0 12px 30px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.12)"
+            : "0 12px 30px rgba(0,0,0,0.09), inset 0 1px 0 rgba(255,255,255,1)",
         },
       }}
     >
@@ -32,7 +48,7 @@ const ActivityCard = ({ activity, icon, color, bgcolor }) => {
           width: 36,
           height: 36,
           mr: 2,
-          borderRadius: '50%',
+          borderRadius: "50%",
         }}
       >
         {icon}
@@ -47,7 +63,11 @@ const ActivityCard = ({ activity, icon, color, bgcolor }) => {
             mb: 0.5,
           }}
         >
-          <Typography fontSize={14} fontWeight={700} color={isDark ? "#f8fafc" : "inherit"}>
+          <Typography
+            fontSize={14}
+            fontWeight={700}
+            color={isDark ? "#F8FAFC" : "inherit"}
+          >
             {activity?.name}
           </Typography>
 
@@ -55,8 +75,8 @@ const ActivityCard = ({ activity, icon, color, bgcolor }) => {
             sx={{
               px: 1.5,
               py: 0.5,
-              bgcolor,
-              color,
+              bgcolor: bgcolor,
+              color: color,
               borderRadius: 2,
             }}
           >
@@ -66,13 +86,17 @@ const ActivityCard = ({ activity, icon, color, bgcolor }) => {
           </Box>
         </Box>
 
-        <Typography fontSize={10} fontWeight={500} color={isDark ? "#cbd5e1" : "inherit"}>
+        <Typography
+          fontSize={10}
+          fontWeight={500}
+          color={isDark ? "#CBD5E1" : "inherit"}
+        >
           {activity?.remarks}
         </Typography>
 
         <Typography
           fontSize={8}
-          color={isDark ? "#94a3b8" : "text.secondary"}
+          color={isDark ? "#94A3B8" : "text.secondary"}
           sx={{ mt: 0.5 }}
         >
           {format(new Date(activity.changed_at), "dd MMM yyyy, hh:mm a")}

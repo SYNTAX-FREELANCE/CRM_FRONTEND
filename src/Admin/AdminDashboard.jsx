@@ -34,57 +34,73 @@ import DashboardStatCardSkeleton from "../SkeletonComponent/DashboardStatCardSke
 import ActivityCard from "./Components/ActivityCard";
 import ActivityCardSkeleton from "../SkeletonComponent/ActivityCardSkeleton";
 
+
 const stats = [
   {
     title: "Completed",
     key: "totalCompleted",
     icon: <TrendingUp />,
-    color: "#10b981",
-    bgColor: "rgba(16,185,129,0.1)",
+    color: "#16A34A",
+    darkColor: "#4ADE80",
+    lightBg: "linear-gradient(110deg, #F0FDF4 0%, #DCFCE7 100%)",
+    darkBg: "linear-gradient(110deg, #102C25 0%, #142F25 100%)",
   },
   {
     title: "New",
     key: "totalNew",
     icon: <People />,
-    color: "#2563eb",
-    bgColor: "rgba(37,99,235,0.1)",
+    color: "#2563EB",
+    darkColor: "#60A5FA",
+    lightBg: "linear-gradient(110deg, #EFF6FF 0%, #DBEAFE 100%)",
+    darkBg: "linear-gradient(110deg, #172B43 0%, #1C3552 100%)",
   },
   {
     title: "Callback",
     key: "totalCallback",
     icon: <Phone />,
-    color: "#8b5cf6",
-    bgColor: "rgba(139,92,246,0.1)",
+    color: "#D97706",
+    darkColor: "#FBBF24",
+    lightBg: "linear-gradient(110deg, #FFFBEB 0%, #FEF3C7 100%)",
+    darkBg: "linear-gradient(110deg, #382B18 0%, #49351B 100%)",
   },
   {
     title: "Quote",
     key: "totalQuote",
     icon: <Email />,
-    color: "#06b6d4",
-    bgColor: "rgba(6,182,212,0.1)",
+    color: "#0891B2",
+    darkColor: "#22D3EE",
+    lightBg: "linear-gradient(110deg, #ECFEFF 0%, #CFFAFE 100%)",
+    darkBg: "linear-gradient(110deg, #16333D 0%, #1B414C 100%)",
   },
   {
     title: "Appointment",
     key: "totalAppointment",
     icon: <EventAvailable />,
-    color: "#f97316",
-    bgColor: "rgba(249,115,22,0.1)",
+    color: "#EA580C",
+    darkColor: "#FB923C",
+    lightBg: "linear-gradient(110deg, #FFF7ED 0%, #FFEDD5 100%)",
+    darkBg: "linear-gradient(110deg, #3B281B 0%, #49301F 100%)",
   },
   {
     title: "Capture",
     key: "totalSold",
     icon: <TrendingUp />,
-    color: "#16a34a",
-    bgColor: "rgba(22,163,74,0.1)",
+    color: "#059669",
+    darkColor: "#34D399",
+    lightBg: "linear-gradient(110deg, #ECFDF5 0%, #D1FAE5 100%)",
+    darkBg: "linear-gradient(110deg, #102F29 0%, #174137 100%)",
   },
   {
     title: "Lost",
     key: "totalLost",
     icon: <TrendingUp />,
-    color: "#dc2626",
-    bgColor: "rgba(220,38,38,0.1)",
+    color: "#DC2626",
+    darkColor: "#F87171",
+    lightBg: "linear-gradient(110deg, #FEF2F2 0%, #FEE2E2 100%)",
+    darkBg: "linear-gradient(110deg, #3B2022 0%, #482629 100%)",
   },
 ];
+
 
 
 
@@ -130,7 +146,7 @@ const AdminDashboard = () => {
           px: 2,
           py: 2,
           mb: 4,
-          background: "linear-gradient(135deg, #2563eb 0%, #3b82f6 50%, #f97316 100%)",
+          background: "linear-gradient(110deg, #164e63 0%, #087e91 55%, #8a9d54 100%)",
           position: "relative",
           overflow: "hidden",
         }}
@@ -139,26 +155,28 @@ const AdminDashboard = () => {
         <Box
           sx={{
             position: "absolute",
-            top: -60,
-            right: -60,
-            width: 200,
-            height: 200,
+            top: -80,
+            right: "25%",
+            width: 180,
+            height: 180,
             borderRadius: "50%",
-            bgcolor: "rgba(255, 255, 255, 0.1)",
-          }}
-        />
-        <Box
-          sx={{
-            position: "absolute",
-            bottom: -80,
-            left: -40,
-            width: 150,
-            height: 150,
-            borderRadius: "50%",
-            bgcolor: "rgba(255, 255, 255, 0.08)",
+            bgcolor: "rgba(255,255,255,0.05)",
+            pointerEvents: "none",
           }}
         />
 
+        <Box
+          sx={{
+            position: "absolute",
+            bottom: -100,
+            left: "35%",
+            width: 200,
+            height: 200,
+            borderRadius: "50%",
+            bgcolor: "rgba(255,255,255,0.04)",
+            pointerEvents: "none",
+          }}
+        />
         <Grid container spacing={2} alignItems="center" justifyContent={'space-between'}>
           <Grid item xs={12} md={8}>
             <Typography fontSize={{ xs: 16, sm: 20, md: 26 }} fontWeight={900} color="#fff">
@@ -240,7 +258,7 @@ const AdminDashboard = () => {
               flexDirection: "column",
               borderRadius: 5,
               boxShadow: isDark ? "0 8px 30px rgba(0,0,0,0.5)" : "0 8px 30px rgba(0,0,0,0.06)",
-              border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(255,255,255,0.8)",
+              // border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(255,255,255,0.8)",
               bgcolor: isDark ? "rgba(30,41,59,0.7)" : "#fff",
             }}
           >
@@ -248,8 +266,14 @@ const AdminDashboard = () => {
             <Box
               sx={{
                 p: 3,
-                borderBottom: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid #E5E7EB",
-                bgcolor: isDark ? "rgba(15,23,42,0.6)" : "#fff",
+                background: isDark
+                  ? "rgba(15, 23, 42, 0.92)"
+                  : "linear-gradient(80deg, #d4f2ec 0%, #d8f4ed 48%, #f8f0d1 100%)",
+                border: isDark
+                  ? "1px solid rgba(255,255,255,0.12)"
+                  : "1px solid rgba(255,255,255,0.85)",
+
+                boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
                 flexShrink: 0,
               }}
             >
@@ -263,6 +287,14 @@ const AdminDashboard = () => {
               sx={{
                 flex: 1,
                 p: 2,
+                background: isDark
+                  ? "linear-gradient(110deg, #10292cff 0%, #142f25 100%)"
+                  : "linear-gradient(110deg, #e8f5ed 0%, #dcefe3 100%)",
+                // border: isDark
+                //   ? "1px solid rgba(255,255,255,0.12)"
+                //   : "1px solid rgba(255,255,255,0.85)",
+
+                // boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
                 overflowY: {
                   xs: "visible",
                   lg: "auto",
