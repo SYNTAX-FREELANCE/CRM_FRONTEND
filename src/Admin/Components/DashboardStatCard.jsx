@@ -1,3 +1,4 @@
+
 import React, { memo } from "react";
 import {
   Avatar,
@@ -11,67 +12,106 @@ import {
 
 const DashboardStatCard = ({ item, DashboardCount }) => {
   const theme = useTheme();
-  const isDark = theme.palette.mode === 'dark';
+  const isDark = theme.palette.mode === "dark";
+
+  const total = Number(DashboardCount?.totalUploaded || 0);
+  const count = Number(DashboardCount?.[item.key] || 0);
+
+  const percentage =
+    total > 0 ? ((count / total) * 100).toFixed(0) : 0;
+
+  const currentStyle = {
+    bg: isDark
+      ? `${item.darkBg || "#1E293B"}`
+      : `${item.lightBg || "#F1F5F9"}`,
+    border: isDark
+      ? "rgba(255,255,255,0.08)"
+      : "rgba(203,213,225,0.7)",
+    accent: item.color || "#2563EB",
+  };
+
   return (
     <Card
+      elevation={0}
       sx={{
-        borderRadius: 5,
+        display: "flex",
+        alignItems: "center",
         height: "100%",
-        transition: "0.3s",
-        border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(255,255,255,0.8)",
-        boxShadow: isDark ? "0 25px 10px rgba(0, 0, 0, 0.3)" : "0 25px 10px rgba(189, 208, 249, 0.3)",
-        bgcolor: isDark ? "rgba(30,41,59,0.8)" : "#fff",
         width: "100%",
+        borderRadius: 3,
+        background: currentStyle.bg,
+        border: `1px solid ${currentStyle.border}`,
+        borderTop: `5px solid ${currentStyle.accent}`,
+
+        boxShadow: isDark
+          ? "0 8px 25px rgba(0,0,0,0.20), inset 0 1px 0 rgba(255,255,255,0.05)"
+          : "0 8px 25px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.85)",
+
+        transition: "all 0.25s ease",
+
         "&:hover": {
-          transform: "translateY(-8px)",
-          boxShadow: isDark ? "0 12px 40px rgba(0,0,0,0.5)" : "0 12px 40px rgba(0,0,0,0.1)",
+          transform: "translateY(-3px)",
+          boxShadow: isDark
+            ? "0 12px 30px rgba(0,0,0,0.30)"
+            : "0 12px 30px rgba(0,0,0,0.09)",
         },
       }}
     >
-      <CardContent sx={{ p: 3 }}>
-        <Box display="flex" justifyContent="space-between" alignItems="start">
-          <Box sx={{ flex: 1 }}>
+      <CardContent
+        sx={{
+          width: "100%",
+          p: 1.7,
+          "&:last-child": {
+            pb: 1.7,
+          },
+        }}
+      >
+        <Box
+          display="flex"
+          justifyContent="space-between"
+          alignItems="flex-start"
+          gap={1}
+        >
+          <Box sx={{ flex: 1, minWidth: 0 }}>
             <Typography
               sx={{
-                color: isDark ? "#f8fafc" : "text.secondary",
+                color: isDark ? "#CBD5E1" : "#64748B",
+                fontWeight: 800,
+                textTransform: "uppercase",
+                letterSpacing: "0.7px",
+                fontSize: 10,
                 mb: 0.5,
-                fontSize: { xs: 9, sm: 10, md: 10 },
-                fontWeight: 900,
               }}
             >
-              {item?.title?.toUpperCase()}
+              {item?.title}
             </Typography>
 
             <Typography
-              fontWeight={900}
-              fontSize={{ xs: 32, sm: 36, md: 36 }}
               sx={{
-                mb: 0.5,
-                color: isDark ? "#ffffff" : "#1e293b",
-                letterSpacing: 1,
-                textShadow: isDark
-                  ? "0px 4px 12px rgba(0,0,0,0.6)"
-                  : `
-                  1px 1px 0px #fff,
-                  2px 2px 0px #d1d5db,
-                  3px 3px 0px #cbd5e1,
-                  4px 4px 6px rgba(0,0,0,0.25)
-                `,
+                fontWeight: 900,
+                fontSize: {
+                  xs: 27,
+                  sm: 30,
+                  md: 32,
+                },
+                lineHeight: 1.2,
+                color: isDark ? "#F8FAFC" : "#1E293B",
+                fontVariantNumeric: "tabular-nums",
               }}
             >
-              {DashboardCount?.[item.key] ?? 0}
+              {count}
             </Typography>
 
             {item.key !== "totalUploaded" && (
               <Typography
                 sx={{
-                  color: isDark ? "#94a3b8" : "text.secondary",
-                  mb: 1,
-                  fontSize: { xs: 9, sm: 10, md: 12 },
-                  fontWeight: 900,
+                  color: isDark ? "#94A3B8" : "#64748B",
+                  fontSize: 10,
+                  fontWeight: 700,
+                  mt: 0.3,
                 }}
               >
-                of {DashboardCount?.totalUploaded ?? 0}
+                of {total}
               </Typography>
             )}
 
@@ -79,28 +119,37 @@ const DashboardStatCard = ({ item, DashboardCount }) => {
               label={
                 item.key === "totalUploaded"
                   ? "Overall Leads"
-                  : `${(
-                    ((Number(DashboardCount?.[item.key] || 0) /
-                      Number(DashboardCount?.totalUploaded || 1)) *
-                      100) || 0
-                  ).toFixed(0)}%`
+                  : `${percentage}%`
               }
+              size="small"
               sx={{
-                bgcolor: item.bgColor,
-                color: item.color,
-                fontWeight: 700,
-                fontSize: 12,
-                height: 28,
+                mt: 1,
+                height: 24,
+                bgcolor: isDark
+                  ? `${item.color}20`
+                  : `${item.color}18`,
+                color: isDark
+                  ? item.darkColor || item.color
+                  : item.color,
+                fontWeight: 800,
+                fontSize: 10,
+                borderRadius: 1.5,
               }}
             />
           </Box>
 
           <Avatar
             sx={{
-              bgcolor: item.color,
-              width: 40,
-              height: 40,
-              ml: 2,
+              bgcolor: isDark
+                ? `${item.color}25`
+                : `${item.color}18`,
+              color: isDark
+                ? item.darkColor || item.color
+                : item.color,
+              width: 38,
+              height: 38,
+              borderRadius: 2,
+              flexShrink: 0,
             }}
           >
             {item.icon}

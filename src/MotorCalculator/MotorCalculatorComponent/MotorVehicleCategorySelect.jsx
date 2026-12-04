@@ -6,11 +6,14 @@ import {
     useTheme,
 } from "@mui/material";
 
+import { motion } from "framer-motion";
+
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
 import DirectionsCarRoundedIcon from "@mui/icons-material/DirectionsCarRounded";
 
 import { useMotorVehicleCategoryMaster } from "../../CommonCode/useQuery";
 import { BACKEND_IMAGE } from "../../constant/Static";
+import VehicleCategorySkeleton from "./VehicleCategorySkeleton";
 
 const MotorVehicleCategorySelect = ({
     value,
@@ -90,27 +93,7 @@ const MotorVehicleCategorySelect = ({
     };
 
     if (isLoading) {
-        return (
-            <Box
-                sx={{
-                    width: "100%",
-                    minHeight: 300,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    bgcolor: "background.default",
-                }}
-            >
-                <Typography
-                    sx={{
-                        fontSize: 13,
-                        color: "text.secondary",
-                    }}
-                >
-                    Loading vehicle categories...
-                </Typography>
-            </Box>
-        );
+        return <VehicleCategorySkeleton />;
     }
 
     if (!activeVehicleCategoryMaster.length) {
@@ -287,7 +270,6 @@ const MotorVehicleCategorySelect = ({
                         color: primaryText,
                         lineHeight: 1.15,
                         letterSpacing: "-0.6px",
-
                     }}
                 >
                     Select Your Vehicle
@@ -315,7 +297,6 @@ const MotorVehicleCategorySelect = ({
                     your quotation
                 </Typography>
             </Box>
-
 
             {/* VEHICLE GALLERY */}
 
@@ -351,7 +332,7 @@ const MotorVehicleCategorySelect = ({
             >
 
                 {activeVehicleCategoryMaster?.map(
-                    category => {
+                    (category, index) => {
 
                         const isSelected =
                             Number(selectedCategory) ===
@@ -367,6 +348,22 @@ const MotorVehicleCategorySelect = ({
                         return (
                             <Box
                                 key={category.vehicle_category_id}
+                                component={motion.div}
+
+                                initial={{
+                                    opacity: 0,
+                                    y: 12,
+                                }}
+
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                }}
+
+                                transition={{
+                                    duration: 0.35,
+                                    delay: index * 0.07,
+                                }}
 
                                 onClick={() =>
                                     handleSelect(category)
@@ -397,11 +394,20 @@ const MotorVehicleCategorySelect = ({
 
                                     borderRadius: "24px",
 
-                                    bgcolor: cardBackground,
+                                    // bgcolor: cardBackground,
 
-                                    border: isSelected
-                                        ? `2px solid ${theme.palette.primary.main}`
-                                        : `1px solid ${cardBorder}`,
+                                    background: isDark
+                                        ? "rgba(15, 23, 42, 0.92)"
+                                        : "linear-gradient(80deg, #f0ede7ff 0%, #d8f4e5ff 48%, #d8f8d1ff 100%)",
+                                    border: isDark
+                                        ? "1px solid rgba(255,255,255,0.12)"
+                                        : "1px solid rgba(255,255,255,0.85)",
+
+                                    // boxShadow: "0 8px 25px rgba(0,0,0,0.12)"
+
+                                    // border: isSelected
+                                    //     ? `2px solid ${theme.palette.primary.main}`
+                                    //     : `1px solid ${cardBorder}`,
 
                                     boxShadow: isSelected
                                         ? `0 10px 28px ${theme.palette.primary.main}30`
@@ -623,7 +629,6 @@ const MotorVehicleCategorySelect = ({
 
                                 </Box>
 
-
                                 {/* VEHICLE TYPE */}
 
                                 <Typography
@@ -651,7 +656,6 @@ const MotorVehicleCategorySelect = ({
                                 >
                                     {category.vehicle_type_name}
                                 </Typography>
-
 
                                 {/* CATEGORY NAME */}
 
@@ -681,7 +685,6 @@ const MotorVehicleCategorySelect = ({
                                 >
                                     {category.category_name}
                                 </Typography>
-
 
                                 {/* ACTIVE LINE */}
 

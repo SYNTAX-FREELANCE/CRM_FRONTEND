@@ -105,12 +105,7 @@ const MyProfilePage = () => {
                     height: "100%",
                     display: "flex",
                     gap: 2,
-                    backdropFilter: "blur(12px)",
-                    borderRadius: 4,
-                    border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(255,255,255,0.6)",
-                    flexDirection: { xs: "column", lg: "row" },
-                    boxShadow: isDark ? "0 20px 60px rgba(0,0,0,0.5)" : "0 20px 60px rgba(15, 23, 42, 0.08)",
-                    // px: 1,
+
                 }}
             >
                 <Box
@@ -119,10 +114,25 @@ const MyProfilePage = () => {
                         display: "flex",
                         flexDirection: "column",
                         alignItems: "center",
-                        bgcolor: isDark ? "rgba(30,41,59,0.7)" : "rgba(255,255,255,0.75)",
-                        // p: 2.5,
-                        // borderRight: { xs: "none", md: "1px solid rgba(0,0,0,0.06)" },
 
+                        // GLASSY THEME
+                        background: isDark
+                            ? "rgba(15, 23, 42, 0.92)"
+                            : "linear-gradient(80deg, #d4f2ec 0%, #d8f4ed 48%, #f8f0d1 100%)",
+
+                        border: isDark
+                            ? "1px solid rgba(255,255,255,0.12)"
+                            : "1px solid rgba(255,255,255,0.85)",
+
+                        boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
+
+                        backdropFilter: "blur(14px)",
+                        WebkitBackdropFilter: "blur(14px)",
+
+                        borderRadius: "18px",
+                        p: 2,
+
+                        transition: "all 0.25s ease",
                     }}
                 >
                     <Box sx={{ width: "100%", display: "flex", justifyContent: "center", mb: 2 }}>
@@ -231,7 +241,22 @@ const MyProfilePage = () => {
                     sx={{
                         width: { xs: "100%", lg: "50%" },
                         py: { xs: 2, md: 2 },
-                        bgcolor: isDark ? "rgba(15,23,42,0.8)" : "rgb(255, 255, 255)"
+                        px: { xs: 1, md: 2 },
+
+                        background: isDark
+                            ? "rgba(15, 23, 42, 0.92)"
+                            : "linear-gradient(80deg, #d4f2ec 0%, #d8f4ed 48%, #f8f0d1 100%)",
+
+                        border: isDark
+                            ? "1px solid rgba(255,255,255,0.12)"
+                            : "1px solid rgba(255,255,255,0.85)",
+
+                        boxShadow: "0 8px 25px rgba(0,0,0,0.12)",
+
+                        backdropFilter: "blur(14px)",
+                        WebkitBackdropFilter: "blur(14px)",
+
+                        borderRadius: "18px",
                     }}
                 >
                     <motion.div
@@ -240,14 +265,32 @@ const MyProfilePage = () => {
                         transition={{ duration: 0.35 }}
                     >
                         <Stack spacing={2.5}>
-                            <Box sx={{
-                                px: 1,
-                            }}>
-                                <Typography sx={{ fontSize: 20, fontWeight: 900 }}>
+
+                            {/* PROFILE OVERVIEW HEADER */}
+                            <Box sx={{ px: 1 }}>
+                                <Typography
+                                    sx={{
+                                        fontSize: { xs: 18, sm: 20 },
+                                        fontWeight: 900,
+                                        color: isDark ? "#f8fafc" : "#1e293b",
+                                    }}
+                                >
                                     Profile Overview
+                                </Typography>
+
+                                <Typography
+                                    sx={{
+                                        fontSize: 12,
+                                        fontWeight: 600,
+                                        color: "text.secondary",
+                                        mt: 0.4,
+                                    }}
+                                >
+                                    Employee performance and account information
                                 </Typography>
                             </Box>
 
+                            {/* STAT CARDS */}
                             <Box
                                 sx={{
                                     display: "grid",
@@ -271,30 +314,55 @@ const MyProfilePage = () => {
                                 ))}
                             </Box>
 
+                            {/* SYSTEM LOGIN DETAILS */}
                             <Paper
                                 elevation={0}
                                 sx={{
-                                    p: 2.5,
-                                    borderRadius: 3,
-                                    border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(0,0,0,0.06)",
-                                    background: isDark ? "rgba(30,41,59,0.6)" : "#fff",
+                                    p: { xs: 1.5, sm: 2.5 },
+                                    borderRadius: "16px",
+
+                                    background: isDark
+                                        ? "rgba(30, 41, 59, 0.55)"
+                                        : "rgba(255, 255, 255, 0.48)",
+
+                                    border: isDark
+                                        ? "1px solid rgba(255,255,255,0.10)"
+                                        : "1px solid rgba(255,255,255,0.85)",
+
+                                    boxShadow: "0 5px 18px rgba(0,0,0,0.06)",
+
+                                    backdropFilter: "blur(12px)",
+                                    WebkitBackdropFilter: "blur(12px)",
                                 }}
                             >
-                                <Box sx={{
-                                    px: 1,
-                                    mb: 2
-                                }}>
-                                    <Typography sx={{ fontSize: { xs: 16, sm: 18 }, fontWeight: 800 }}>
-                                        System Login Detail
+                                <Box sx={{ px: 1, mb: 2 }}>
+                                    <Typography
+                                        sx={{
+                                            fontSize: { xs: 15, sm: 18 },
+                                            fontWeight: 800,
+                                            color: isDark ? "#f8fafc" : "#1e293b",
+                                        }}
+                                    >
+                                        System Login Details
+                                    </Typography>
+
+                                    <Typography
+                                        sx={{
+                                            fontSize: 11,
+                                            fontWeight: 600,
+                                            color: "text.secondary",
+                                            mt: 0.3,
+                                        }}
+                                    >
+                                        Today's login and productivity summary
                                     </Typography>
                                 </Box>
-
 
                                 <Box
                                     sx={{
                                         display: "grid",
-                                        gridTemplateColumns: "repeat(3, minmax(0,1fr))",
-                                        gap: 1,
+                                        gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                                        gap: { xs: 0.7, sm: 1 },
                                         px: 1,
                                     }}
                                 >
@@ -302,74 +370,105 @@ const MyProfilePage = () => {
                                         title="Log In"
                                         value={
                                             attendanceData?.first_login
-                                                ? format(new Date(attendanceData.first_login), "hh:mm a")
+                                                ? format(
+                                                    new Date(attendanceData.first_login),
+                                                    "hh:mm a"
+                                                )
                                                 : "--:--"
                                         }
                                         titleColor="success.700"
                                         valueColor="#10b981"
-                                        bgColor="rgba(16,185,129,0.04)"
-                                        borderColor="rgba(16,185,129,0.12)"
+                                        bgColor="rgba(16,185,129,0.07)"
+                                        borderColor="rgba(16,185,129,0.18)"
                                     />
 
                                     <InfoCard
                                         title="Log Out"
                                         value={
                                             attendanceData?.last_logout
-                                                ? format(new Date(attendanceData.last_logout), "hh:mm a")
+                                                ? format(
+                                                    new Date(attendanceData.last_logout),
+                                                    "hh:mm a"
+                                                )
                                                 : "--:--"
                                         }
                                         titleColor="warning.700"
                                         valueColor="#ea580c"
-                                        bgColor="rgba(249,115,22,0.04)"
-                                        borderColor="rgba(249,115,22,0.12)"
+                                        bgColor="rgba(249,115,22,0.07)"
+                                        borderColor="rgba(249,115,22,0.18)"
                                     />
 
                                     <InfoCard
                                         title="Total Hours"
-                                        v value={formatHours(attendanceData?.total_productivity_hours)}
+                                        value={formatHours(
+                                            attendanceData?.total_productivity_hours
+                                        )}
                                         titleColor="primary.700"
                                         valueColor="#2563eb"
-                                        bgColor="rgba(37,99,235,0.04)"
-                                        borderColor="rgba(37,99,235,0.12)"
+                                        bgColor="rgba(37,99,235,0.07)"
+                                        borderColor="rgba(37,99,235,0.18)"
                                     />
                                 </Box>
-
                             </Paper>
 
-                            <Paper
+                            {/* TODAY'S ATTENDANCE */}
+                            <Box
                                 elevation={0}
                                 sx={{
-                                    p: 2.5,
-                                    borderRadius: 3,
+                                    p: { xs: 1.5, sm: 2.5 },
+                                    borderRadius: "16px",
+
+                                    background: isDark
+                                        ? "rgba(30, 41, 59, 0.55)"
+                                        : "rgba(255, 255, 255, 0.48)",
+
                                     border: isDark
-                                        ? "1px solid rgba(255,255,255,0.1)"
-                                        : "1px solid rgba(0,0,0,0.06)",
-                                    background: isDark ? "rgba(30,41,59,0.6)" : "#fff",
+                                        ? "1px solid rgba(255,255,255,0.10)"
+                                        : "1px solid rgba(255,255,255,0.85)",
+
+                                    boxShadow: "0 5px 18px rgba(0,0,0,0.06)",
+
+                                    backdropFilter: "blur(12px)",
+                                    WebkitBackdropFilter: "blur(12px)",
 
                                     display: "flex",
                                     flexDirection: "column",
-                                    height: "100%",   // important
+                                    height: "100%",
                                     minHeight: 0,
-                                    overflow:'hidden'
+                                    overflow: "hidden",
                                 }}
                             >
-                                <Typography
-                                    sx={{
-                                        fontSize: { xs: 16, sm: 18 },
-                                        fontWeight: 800,
-                                        mb: 2,
-                                    }}
-                                >
-                                    Today's Attendance
-                                </Typography>
+                                <Box sx={{ mb: 2 }}>
+                                    <Typography
+                                        sx={{
+                                            fontSize: { xs: 15, sm: 18 },
+                                            fontWeight: 800,
+                                            color: isDark ? "#f8fafc" : "#1e293b",
+                                        }}
+                                    >
+                                        Today's Attendance
+                                    </Typography>
 
-                                  <AttendanceTimeline attendance={attendance} />
-                               
-                            </Paper>
+                                    <Typography
+                                        sx={{
+                                            fontSize: 11,
+                                            fontWeight: 600,
+                                            color: "text.secondary",
+                                            mt: 0.3,
+                                        }}
+                                    >
+                                        Daily attendance activity timeline
+                                    </Typography>
+                                </Box>
+
+                                <AttendanceTimeline attendance={attendance} />
+
+                            </Box>
 
                         </Stack>
                     </motion.div>
                 </Box>
+
 
                 <Box
                     sx={{
@@ -395,11 +494,7 @@ const MyProfilePage = () => {
                             sx={{
                                 height: "100%",
                                 display: "flex",
-                                flexDirection: "column",
-                                // borderRadius: 5,
-                                boxShadow: isDark ? "0 8px 30px rgba(0,0,0,0.5)" : "0 8px 30px rgba(0,0,0,0.06)",
-                                border: isDark ? "1px solid rgba(255,255,255,0.1)" : "1px solid rgba(255,255,255,0.8)",
-                                bgcolor: isDark ? "rgba(15,23,42,0.8)" : "#fff",
+                                flexDirection: "column"
                             }}
                         >
                             {/* Header */}

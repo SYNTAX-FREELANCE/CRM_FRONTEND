@@ -1,3 +1,4 @@
+
 import React, {
     memo,
     useMemo,
@@ -46,7 +47,6 @@ const MotorCalculatorContainer = () => {
         const categoryId =
             category.vehicle_category_id;
 
-       
         navigate(
             `/home/motor-calculator/category/${categoryId}`,
             {
@@ -62,8 +62,6 @@ const MotorCalculatorContainer = () => {
             sx={{
                 width: "100%",
                 minHeight: "90vh",
-                // backgroundColor:
-                //     colors.background,
 
                 color: colors.text,
 

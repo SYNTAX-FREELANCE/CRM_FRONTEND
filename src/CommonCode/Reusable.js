@@ -454,35 +454,42 @@ export const themeColors = {
   muted: "#64748b",
 };
 
+
 export const DownloadPdf = (row) => {
 
   const doc = new jsPDF("p", "mm", "a4");
 
   const pageWidth = doc.internal.pageSize.getWidth();
+  const pageHeight = doc.internal.pageSize.getHeight();
 
-  // =========================
+  const margin = 14;
+  const contentWidth = pageWidth - margin * 2;
+
   // COLORS
-  // =========================
-  const blue = [25, 118, 210];
-  const dark = [30, 41, 59];
-  const gray = [100, 116, 139];
-  const lightGray = [241, 245, 249];
-  const green = [22, 163, 74];
+  const green = [20, 145, 82];
+  const darkGreen = [18, 91, 65];
+  const headerBg = [235, 246, 240];
+  const lightGreen = [231, 243, 236];
+  const dark = [42, 51, 63];
+  const gray = [130, 139, 149];
+  const border = [225, 229, 227];
+  const orange = [180, 105, 43];
+  const white = [255, 255, 255];
 
-  // =========================
   // VALUES
-  // =========================
   const premium = Number(row.premium_amount || 0);
   const discount = Number(row.discount_amount || 0);
   const paid = Number(row.paid_amount || 0);
-
   const netAmount = premium - discount;
-  const balance = netAmount - paid;
 
   const formatDate = (date) => {
     if (!date) return "-";
 
-    return new Date(date).toLocaleDateString("en-GB");
+    const parsed = new Date(date);
+
+    if (Number.isNaN(parsed.getTime())) return "-";
+
+    return parsed.toLocaleDateString("en-GB");
   };
 
   const money = (value) =>
@@ -491,226 +498,467 @@ export const DownloadPdf = (row) => {
       maximumFractionDigits: 2,
     })}`;
 
-  // =========================
+  const invoiceDate = formatDate(new Date());
+
+  // HELPERS
+  const drawCard = (x, y, w, h) => {
+    doc.setDrawColor(...border);
+    doc.setLineWidth(0.4);
+    doc.setFillColor(...white);
+    doc.roundedRect(x, y, w, h, 3, 3, "FD");
+  };
+
+  const drawSectionTitle = (title, x, y) => {
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(9);
+    doc.setTextColor(...darkGreen);
+    doc.text(title.toUpperCase(), x, y);
+
+    doc.setDrawColor(...green);
+    doc.setLineWidth(0.65);
+    doc.line(x, y + 2.2, x + 7, y + 2.2);
+  };
+
+  const drawLabel = (text, x, y) => {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(7.5);
+    doc.setTextColor(...gray);
+    doc.text(text.toUpperCase(), x, y);
+  };
+
+  const drawValue = (text, x, y, options = {}) => {
+    doc.setFont("helvetica", options.bold === false ? "normal" : "bold");
+    doc.setFontSize(options.size || 9);
+    doc.setTextColor(...(options.color || dark));
+
+    doc.text(String(text || "-"), x, y, {
+      maxWidth: options.maxWidth || 65,
+      align: options.align || "left",
+    });
+  };
+
+  // =========================================
   // HEADER
-  // =========================
+  // =========================================
 
-  doc.setFillColor(...blue);
-  doc.rect(0, 0, pageWidth, 28, "F");
+  doc.setFillColor(...headerBg);
+  doc.rect(0, 0, pageWidth, 45, "F");
 
-  doc.setTextColor(255, 255, 255);
   doc.setFont("helvetica", "bold");
   doc.setFontSize(20);
+  doc.setTextColor(...darkGreen);
 
-  doc.text("POLICY POS", 18, 17);
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8);
-
-  doc.text("Insurance Policy Payment Receipt", 18, 22);
-
-  // PAID badge
-  doc.setFillColor(255, 255, 255);
-  doc.roundedRect(pageWidth - 48, 9, 30, 10, 2, 2, "F");
-
-  doc.setTextColor(...green);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(8);
-
-  doc.text("PAID", pageWidth - 33, 15.5, {
-    align: "center",
-  });
-
-  // =========================
-  // INVOICE INFO
-  // =========================
-
-  let y = 40;
-
-  doc.setTextColor(...dark);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-
-  doc.text("Invoice Details", 18, y);
-
-  y += 8;
+  doc.text("THEJASWI", margin, 16);
 
   doc.setFont("helvetica", "normal");
   doc.setFontSize(9);
-
-  doc.text(`Policy No: ${row.policy_number || "-"}`, 18, y);
-
-  doc.text(`Invoice Date: ${formatDate(new Date())}`, 115, y);
-
-  y += 6;
-
-  doc.text(`Sale Date: ${formatDate(row.sale_date)}`, 18, y);
-
-  doc.text(`Status: ${row.policy_status || "-"}`, 115, y);
-
-  // Divider
-  y += 7;
-
-  doc.setDrawColor(220, 226, 232);
-  doc.line(18, y, pageWidth - 18, y);
-
-  // =========================
-  // CUSTOMER + VEHICLE
-  // =========================
-
-  y += 10;
-
-  doc.setTextColor(...blue);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-
-  doc.text("Customer", 18, y);
-
-  doc.text("Vehicle", 115, y);
-
-  y += 8;
-
-  doc.setTextColor(...dark);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-
-  doc.text(row.customer_name || "-", 18, y);
-
-  doc.text(row.registration_number || "-", 115, y);
-
-  y += 6;
-
   doc.setTextColor(...gray);
 
-  doc.text(row.mobile_number_1 || "-", 18, y);
+  doc.text(
+    "Insurance Policy Payment Receipt  |  Powered by Policy POS",
+    margin,
+    24
+  );
 
-  doc.text(row.model || row.vehicle_maker || "-", 115, y);
+  // Invoice date
+  doc.setFontSize(8);
+  doc.text(
+    `Invoice Date: ${invoiceDate}`,
+    pageWidth - margin,
+    34,
+    { align: "right" }
+  );
 
-  // =========================
-  // PAYMENT TABLE
-  // =========================
+  // Policy number
+  doc.setTextColor(...gray);
+  doc.setFontSize(8);
 
-  y += 12;
+  doc.text("Policy No.", margin, 34);
 
-  doc.setTextColor(...blue);
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-
-  doc.text("Payment Summary", 18, y);
-
-  y += 6;
-
-  // Table header
-  doc.setFillColor(...lightGray);
-  doc.rect(18, y, pageWidth - 36, 8, "F");
-
+  doc.setFontSize(10);
   doc.setTextColor(...dark);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(8.5);
 
-  doc.text("Description", 23, y + 5.5);
+  doc.text(
+    String(row.policy_number || "-"),
+    margin + 19,
+    34
+  );
 
-  doc.text("Amount", pageWidth - 23, y + 5.5, {
-    align: "right",
-  });
+  // Green header divider
+  doc.setFillColor(...green);
+  doc.rect(0, 44, pageWidth, 1.5, "F");
 
-  y += 8;
+  // =========================================
+  // INVOICE DETAILS
+  // =========================================
 
-  const paymentRows = [
-    ["Premium Amount", money(premium)],
-    ["Discount", `- ${money(discount)}`],
-    ["Net Amount", money(netAmount)],
-    ["Amount Paid", money(paid)],
-    ["Balance Due", money(balance)],
+  let y = 55;
+
+  drawCard(margin, y, contentWidth, 29);
+
+  drawSectionTitle("Invoice Details", margin + 5, y + 7);
+
+  const invoiceColumns = [
+    {
+      label: "Policy No.",
+      value: row.policy_number || "-",
+      x: margin + 5,
+      width: 65,
+    },
+    {
+      label: "Invoice Date",
+      value: invoiceDate,
+      x: margin + 75,
+      width: 35,
+    },
+    {
+      label: "Sale Date",
+      value: formatDate(row.sale_date),
+      x: margin + 114,
+      width: 35,
+    },
   ];
 
-  paymentRows.forEach(([label, value], index) => {
-    y += 7;
+  invoiceColumns.forEach((item) => {
+    drawLabel(item.label, item.x, y + 16);
 
-    doc.setFont("helvetica", index === 2 || index === 4 ? "bold" : "normal");
-
-    doc.setTextColor(...dark);
-    doc.setFontSize(9);
-
-    doc.text(label, 23, y);
-
-    doc.text(value, pageWidth - 23, y, {
-      align: "right",
+    drawValue(item.value, item.x, y + 22, {
+      size: 8.5,
+      maxWidth: item.width,
     });
-
-    doc.setDrawColor(235, 238, 242);
-
-    doc.line(18, y + 3, pageWidth - 18, y + 3);
   });
 
-  // =========================
-  // POLICY PERIOD
-  // =========================
+  // Status
+  const statusX = margin + 154;
 
-  y += 14;
+  drawLabel("Status", statusX, y + 16);
 
-  doc.setTextColor(...blue);
+  const status = String(row.policy_status || "-").toUpperCase();
+
+  doc.setFillColor(231, 243, 236);
+  doc.roundedRect(statusX, y + 17.5, 22, 6, 3, 3, "F");
+
   doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-
-  doc.text("Policy Period", 18, y);
-
-  y += 8;
-
-  doc.setTextColor(...dark);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-
-  doc.text(`Start: ${formatDate(row.start_date)}`, 18, y);
-
-  doc.text(`Expiry: ${formatDate(row.policy_expiry_date)}`, 115, y);
-
-  // =========================
-  // CAPTURED BY
-  // =========================
-
-  y += 12;
-
-  doc.setTextColor(...blue);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-
-  doc.text("Captured By", 18, y);
-
-  y += 8;
-
-  doc.setTextColor(...dark);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-
-  doc.text(`${row.employee_name || "-"} (${row.employee_code || "-"})`, 18, y);
-
-  // =========================
-  // FOOTER
-  // =========================
-
-  const footerY = 275;
-
-  doc.setDrawColor(220, 226, 232);
-  doc.line(18, footerY, pageWidth - 18, footerY);
-
-  doc.setTextColor(...gray);
   doc.setFontSize(7.5);
+  doc.setTextColor(...darkGreen);
 
-  doc.text("This receipt is generated from Policy POS.", 18, footerY + 7);
+  doc.text(status, statusX + 11, y + 21.7, {
+    align: "center",
+    maxWidth: 21,
+  });
+
+  // =========================================
+  // CUSTOMER AND VEHICLE
+  // =========================================
+
+  y = 94;
+
+  const gap = 5;
+  const cardWidth = (contentWidth - gap) / 2;
+  const leftX = margin;
+  const rightX = margin + cardWidth + gap;
+
+  drawCard(leftX, y, cardWidth, 41);
+  drawCard(rightX, y, cardWidth, 41);
+
+  // Customer
+  drawSectionTitle("Customer", leftX + 5, y + 7);
+
+  drawValue(row.customer_name || "-", leftX + 5, y + 17, {
+    size: 9,
+    maxWidth: cardWidth - 10,
+  });
+
+  // Optional second customer name line
+  if (row.customer_sub_name) {
+    doc.setFont("helvetica", "normal");
+    doc.setFontSize(8);
+    doc.setTextColor(...gray);
+
+    doc.text(
+      `(${row.customer_sub_name})`,
+      leftX + 5,
+      y + 22
+    );
+  }
+
+  drawLabel("Mobile", leftX + 5, y + 29);
+
+  drawValue(row.mobile_number_1 || "-", leftX + 5, y + 36, {
+    size: 9,
+  });
+
+  // Vehicle
+  drawSectionTitle("Vehicle", rightX + 5, y + 7);
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.setTextColor(...dark);
+
+  const registration = row.registration_number || "-";
+
+  const registrationWidth = Math.min(
+    doc.getTextWidth(registration) + 5,
+    cardWidth - 12
+  );
+
+  doc.setFillColor(255, 248, 190);
+  doc.setDrawColor(...dark);
+  doc.setLineWidth(0.35);
+
+  doc.roundedRect(
+    rightX + 5,
+    y + 12,
+    registrationWidth,
+    9,
+    1.5,
+    1.5,
+    "FD"
+  );
+
+  doc.text(registration, rightX + 7, y + 18.2, {
+    maxWidth: cardWidth - 14,
+  });
+
+  drawLabel("Make / Model", rightX + 5, y + 29);
+
+  drawValue(
+    `${row.vehicle_maker || ""}${row.vehicle_maker && row.model ? " / " : ""}${row.model || ""}` || "-",
+    rightX + 5,
+    y + 36,
+    {
+      size: 8,
+      maxWidth: cardWidth - 10,
+    }
+  );
+
+  // =========================================
+  // POLICY PERIOD
+  // =========================================
+
+  y = 143;
+
+  drawCard(margin, y, contentWidth, 24);
+
+  drawSectionTitle("Policy Period", margin + 5, y + 7);
+
+  drawLabel("Start Date", margin + 5, y + 16);
+
+  drawValue(
+    formatDate(row.start_date),
+    margin + 5,
+    y + 22,
+    { size: 9.5 }
+  );
+
+  drawLabel("Expiry Date", pageWidth - margin - 52, y + 16);
+
+  drawValue(
+    formatDate(row.policy_expiry_date),
+    pageWidth - margin - 52,
+    y + 22,
+    { size: 9.5 }
+  );
+
+  // Policy period arrow
+  const arrowStart = margin + 54;
+  const arrowEnd = pageWidth - margin - 60;
+  const arrowY = y + 17;
+
+  doc.setDrawColor(...green);
+  doc.setFillColor(...green);
+  doc.setLineWidth(0.8);
+
+  doc.line(arrowStart, arrowY, arrowEnd, arrowY);
+
+  doc.triangle(
+    arrowEnd,
+    arrowY,
+    arrowEnd - 2.5,
+    arrowY - 1.7,
+    arrowEnd - 2.5,
+    arrowY + 1.7,
+    "F"
+  );
+
+  // =========================================
+  // PAYMENT SUMMARY
+  // =========================================
+
+  y = 174;
+
+  drawCard(margin, y, contentWidth, 65);
+
+  drawSectionTitle("Payment Summary", margin + 5, y + 7);
+
+  // Table header
+  doc.setFillColor(...lightGreen);
+
+  doc.rect(
+    margin + 5,
+    y + 12,
+    contentWidth - 10,
+    8,
+    "F"
+  );
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(8);
+  doc.setTextColor(...darkGreen);
+
+  doc.text("DESCRIPTION", margin + 8, y + 17.3);
+
+  doc.text(
+    "AMOUNT",
+    pageWidth - margin - 8,
+    y + 17.3,
+    { align: "right" }
+  );
+
+  // Payment rows
+  const paymentRows = [
+    {
+      label: "Premium Amount",
+      amount: money(premium),
+      bold: false,
+      color: dark,
+    },
+    {
+      label: "Discount",
+      amount: `- ${money(discount)}`,
+      bold: false,
+      color: orange,
+    },
+    {
+      label: "Net Amount",
+      amount: money(netAmount),
+      bold: true,
+      color: dark,
+    },
+  ];
+
+  let rowY = y + 27;
+
+  paymentRows.forEach((item) => {
+    doc.setFont(
+      "helvetica",
+      item.bold ? "bold" : "normal"
+    );
+
+    doc.setFontSize(9);
+    doc.setTextColor(...dark);
+
+    doc.text(item.label, margin + 8, rowY);
+
+    doc.setTextColor(...item.color);
+
+    doc.text(
+      item.amount,
+      pageWidth - margin - 8,
+      rowY,
+      { align: "right" }
+    );
+
+    doc.setDrawColor(...border);
+    doc.setLineWidth(0.25);
+
+    doc.line(
+      margin + 5,
+      rowY + 3,
+      pageWidth - margin - 5,
+      rowY + 3
+    );
+
+    rowY += 9;
+  });
+
+  // Amount paid highlighted row
+  doc.setFillColor(...darkGreen);
+
+  doc.roundedRect(
+    margin + 5,
+    y + 51,
+    contentWidth - 10,
+    10,
+    2.5,
+    2.5,
+    "F"
+  );
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(10);
+  doc.setTextColor(...white);
+
+  doc.text("Amount Paid", margin + 9, y + 57.5);
+
+  doc.text(
+    money(paid),
+    pageWidth - margin - 9,
+    y + 57.5,
+    { align: "right" }
+  );
+
+  // =========================================
+  // CAPTURED BY
+  // =========================================
+
+  y = 246;
+
+  drawCard(margin, y, contentWidth, 20);
+
+  drawSectionTitle("Captured By", margin + 5, y + 7);
+
+  drawValue(
+    row.employee_code || "-",
+    margin + 5,
+    y + 16,
+    { size: 9.5 }
+  );
+
+  // =========================================
+  // FOOTER
+  // =========================================
+
+  const footerY = 267;
+
+  doc.setDrawColor(...border);
+  doc.setLineWidth(0.3);
+
+  doc.line(
+    margin,
+    footerY,
+    pageWidth - margin,
+    footerY
+  );
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(7);
+  doc.setTextColor(...gray);
+
+  doc.text(
+    "This receipt is generated from Policy POS.",
+    pageWidth / 2,
+    footerY + 6,
+    { align: "center" }
+  );
 
   doc.text(
     "Subject to the terms and conditions of the respective insurance policy.",
-    18,
-    footerY + 12,
+    pageWidth / 2,
+    footerY + 11,
+    { align: "center" }
   );
 
-  // =========================
+  // =========================================
   // DOWNLOAD
-  // =========================
+  // =========================================
 
-  doc.save(`Policy-POS-${row.policy_number || row.policy_id}.pdf`);
+  doc.save(
+    `Policy-POS-${row.policy_number || row.policy_id}.pdf`
+  );
 };
+
 
 export const parseDateValue = (value) => {
   if (!value) return null;
