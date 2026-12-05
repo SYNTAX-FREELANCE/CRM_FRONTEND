@@ -409,7 +409,7 @@ export const FetchCallCenterPerformance = async (
     console.error("FetchCallCenterPerformance error:", error);
     throw new Error(
       error?.response?.data?.message ||
-        "Failed to fetch call center performance",
+      "Failed to fetch call center performance",
     );
   }
 };
@@ -1632,7 +1632,7 @@ export const FetchPolicyClaimStatusMaster = async () => {
     return [];
   } catch (error) {
     console.error("FetchPolicyClaimStatusMaster error:", error);
-   return [];
+    return [];
   }
 };
 
@@ -1665,7 +1665,7 @@ export const FetchSentNotifications = async (userId) => {
 };
 
 export const FetchReceivedNotifications = async (userId) => {
-  if(!userId) return ;
+  if (!userId) return;
   try {
     const response = await axioslogin.get(`/notifications/received/${userId}`);
     const { success, data } = response.data;

@@ -147,6 +147,30 @@ export const TastkColumns = (openLead, isMobile = false, isDark) => {
       ),
     },
     {
+      field: "vehicle_category",
+      headerName: "Category",
+      minWidth: 140,
+      flex: 1,
+      valueGetter: (value, row) => {
+        const val =
+          typeof value === "object" && value !== null && "value" in value
+            ? value.value
+            : (value ?? row?.model);
+        return val || "";
+      },
+      renderCell: (params) => (
+        <Typography
+          sx={{ fontSize: 12, }}
+          variant="body2"
+          color={isDark ? "#f8fafc" : "#0f172a"}
+          fontWeight={600}
+        >
+          {params.value}
+        </Typography>
+      ),
+    },
+
+    {
       field: "known_policy_expiry_date",
       headerName: "Expiry Date",
       minWidth: 140,
