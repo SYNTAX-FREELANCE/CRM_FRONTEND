@@ -283,7 +283,6 @@ export default function FreshCallsWorkspace() {
   }, [LeadId, Status, filteredRows, navigate]);
 
 
-
   return (
     <Box
       sx={{
