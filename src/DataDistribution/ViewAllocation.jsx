@@ -1,7 +1,7 @@
 import React, { lazy, memo, Suspense, useCallback, useMemo, useState } from "react";
 import { Box, Stack, Typography } from "@mui/joy";
-import { Paper, Button, useMediaQuery, useTheme } from "@mui/material";
-import { DataGrid } from "@mui/x-data-grid";
+import { Paper, Button, useMediaQuery, useTheme, Input } from "@mui/material";
+import { DataGrid, useGridApiRef, gridFilteredSortedRowIdsSelector } from "@mui/x-data-grid";
 
 import {
     useAllEmployeeDetails,
@@ -33,9 +33,14 @@ const ViewAllocation = () => {
     const [allocatedempid, setAllocateEmployeeId] = useState('');
     const [availableEmployees, setAvailableEmployees] = useState([]);
     const [loading, setLoading] = useState(false);
+    const [selectionLimit, setSelectionLimit] = useState(200);
+
+
 
     const authUser = getAuthUser();
     const { id } = authUser ?? {};
+
+    const apiRef = useGridApiRef();
 
     const { data: Employee_master = [] } = useAllEmployeeDetails();
 
@@ -55,6 +60,15 @@ const ViewAllocation = () => {
         );
         return emp?.name || emp?.employee_name || "";
     }, [employees, selectedEmployee]);
+
+
+    const getFilteredRows = useCallback(() => {
+        const filteredIds = gridFilteredSortedRowIdsSelector(apiRef);
+
+        return filteredIds
+            .map((id) => apiRef.current.getRow(id))
+            .filter(Boolean);
+    }, [apiRef]);
 
     const handleSelect = useCallback((row, checked) => {
         if (!selectedEmployee || selectedEmployee?.trim() === "") return warningNofity("Select Employee First");
@@ -128,32 +142,32 @@ const ViewAllocation = () => {
         resetDetail
     ]);
 
-    const handleSelectAll = useCallback(
-        (checked) => {
-            if (checked) {
-                if (!selectedEmployee?.trim() && !availableEmployees?.length) {
-                    return warningNofity("Select Employee First");
-                }
 
-                // const invalidRows = AssignDetails.filter(
-                //     (row) => String(row.user_id) === String(selectedEmployee)
-                // );
+    const handleSelectAll = useCallback((checked) => {
 
-                // if (invalidRows.length > 0) {
-                //     return warningNofity(
-                //         "New employee and previous employee cannot be same."
-                //     );
-                // }
+        if (!checked) {
+            setSelectedRows([]);
+            setRowFullSelect([]);
+            return;
+        }
 
-                setSelectedRows(AssignDetails?.map((row) => row.lead_id));
-                setRowFullSelect(AssignDetails);
-            } else {
-                setSelectedRows([]);
-                setRowFullSelect([]);
-            }
-        },
-        [AssignDetails, selectedEmployee, availableEmployees]
-    );
+        if (!selectedEmployee?.trim() && !availableEmployees?.length) {
+            return warningNofity("Select Employee First");
+        }
+
+        const filteredRows = getFilteredRows();
+        const limit = Math.max(0, Number(selectionLimit) || 0);
+
+        const limitedRows = filteredRows.slice(0, limit);
+
+        setSelectedRows(limitedRows.map((row) => row.lead_id));
+        setRowFullSelect(limitedRows);
+    }, [
+        selectedEmployee,
+        availableEmployees,
+        getFilteredRows,
+        selectionLimit
+    ]);
 
     const columns = AllocationColumns(
         openLead,
@@ -163,33 +177,19 @@ const ViewAllocation = () => {
         handleSelect,
         AssignDetails,
         handleSelectAll,
-        isDark
+        isDark,
+        getFilteredRows,
+        selectionLimit
     );
-
-    const isInvalidSelection = selectedRows?.some((leadId) => {
-        const row = AssignDetails.find((item) => item.lead_id === leadId);
-        return row && String(row.user_id) === String(selectedEmployee);
-    });
+    // const isInvalidSelection = selectedRows?.some((leadId) => {
+    //     const row = AssignDetails.find((item) => item.lead_id === leadId);
+    //     return row && String(row.user_id) === String(selectedEmployee);
+    // });
 
     const handleEmployeeChange = (value) => {
-        // const selectedRowsData = AssignDetails.filter((row) =>
-        //     selectedRows.includes(row.lead_id)
-        // );
-
-        // const conflict = selectedRowsData.some(
-        //     (row) => String(row.user_id) === String(value)
-        // );
-
-        // if (conflict) {
-        //     warningNofity("New employee and previous employee cannot be same.");
-        //     return;
-        // }
-
         setSelectedEmployee(value);
     };
 
-    // const FinalMultipleReallocatedEmployee = employees ?
-    //     employees?.filter(item => Number(item.user_id) != Number(allocatedempid)) : [];
 
     const FinalMultipleReallocatedEmployee = employees ?
         employees : [];
@@ -320,6 +320,24 @@ const ViewAllocation = () => {
                         )}
 
                         {isReallocateMode && (
+                            <Box sx={{ width: 100, flexShrink: 0 }}>
+                                <Input
+                                    type="number"
+                                    size="small"
+                                    value={selectionLimit}
+                                    onChange={(e) => {
+                                        const value = e.target.value;
+                                        setSelectionLimit(value === "" ? "" : Math.max(0, Number(value)));
+                                    }}
+                                    inputProps={{
+                                        min: 0,
+                                    }}
+                                    placeholder="Limit"
+                                />
+                            </Box>
+                        )}
+
+                        {isReallocateMode && (
                             <Button
                                 size="small"
                                 variant="contained"
@@ -398,6 +416,7 @@ const ViewAllocation = () => {
                     }}
                 >
                     <DataGrid
+                        apiRef={apiRef}
                         rows={AssignDetails}
                         columns={columns}
                         getRowId={(row) => row.lead_id}
