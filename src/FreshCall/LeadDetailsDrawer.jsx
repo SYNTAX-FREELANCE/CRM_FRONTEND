@@ -80,6 +80,7 @@ const LeadDetailsDrawer = ({
   const { data: QuotationData = [],
     refetch: FetchQuotationDetail
   } = useGetQuotationDetails(leadId, VehicleId);
+
   const { data: LeadCallDetails = [] } = useLeadCallDetails(leadId);
 
 

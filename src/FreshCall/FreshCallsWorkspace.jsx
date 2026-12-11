@@ -43,6 +43,9 @@ export default function FreshCallsWorkspace() {
   const [selectedMonth, setSelectedMonth] = useState("");
   const [searchText, setSearchText] = useState("");
   const [debouncedSearchText, setDebouncedSearchText] = useState("");
+  const [filterModel, setFilterModel] = useState({
+    items: [],
+  });
 
   const [selectedLead, setSelectedLead] = useState({});
   const [detailOpen, setDetailOpen] = useState(false);
@@ -498,6 +501,8 @@ export default function FreshCallsWorkspace() {
               rows={filteredRows}
               columns={columns}
               showToolbar
+              filterModel={filterModel}
+              onFilterModelChange={(newModel) => setFilterModel(newModel)}
               slots={{
                 toolbar: CustomToolbar,
               }}

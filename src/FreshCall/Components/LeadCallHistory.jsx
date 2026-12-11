@@ -19,8 +19,26 @@ import CheckCircleIcon from "@mui/icons-material/CheckCircle";
 import { format } from "date-fns";
 
 const LeadCallHistory = ({ calls = [] }) => {
+
     const theme = useTheme();
     const isDark = theme.palette.mode === "dark";
+
+    const uniqueCalls = calls?.filter((item, index, self) => {
+        return (
+            index ===
+            self.findIndex(
+                (call) =>
+                    call.lead_id === item.lead_id &&
+                    call.created_by === item.created_by &&
+                    call.phone_number === item.phone_number &&
+                    call.call_started_at === item.call_started_at &&
+                    call.call_ended_at === item.call_ended_at
+            )
+        );
+    });
+
+
+
 
     const colors = {
         card: isDark ? "#1b241e" : "#ffffff",
@@ -96,7 +114,7 @@ const LeadCallHistory = ({ calls = [] }) => {
 
     return (
         <Stack spacing={1.5}>
-            {calls?.map((item, index) => {
+            {uniqueCalls?.map((item, index) => {
                 const answered =
                     Number(item.answered) === 1 ||
                     item.call_status === "ANSWERED";

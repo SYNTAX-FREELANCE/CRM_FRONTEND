@@ -18,9 +18,10 @@ export const AllocationColumns = (
     handleSelect,
     AssignDetails = [],
     handleSelectAll,
-    isDark = false
+    isDark = false,
+    getFilteredRows,
+    selectionLimit = 200
 ) => {
-
 
 
     const STATUS_CONFIG = {
@@ -62,22 +63,40 @@ export const AllocationColumns = (
         sortable: false,
         filterable: false,
         disableColumnMenu: true,
-        renderHeader: () =>
-            isReallocateMode ? (
+
+        renderHeader: () => {
+            if (!isReallocateMode) {
+                return (
+                    <Typography fontWeight={700}>
+                        Action
+                    </Typography>
+                );
+            }
+
+            const filteredRows = getFilteredRows?.() || [];
+
+            const limit = Math.max(0, Number(selectionLimit) || 0);
+
+            const limitedRows = filteredRows.slice(0, limit);
+
+            const selectedCount = limitedRows.filter(
+                (row) => selectedRows.includes(row.lead_id)
+            ).length;
+
+            return (
                 <Checkbox
                     checked={
-                        AssignDetails.length > 0 &&
-                        selectedRows.length === AssignDetails.length
+                        limitedRows.length > 0 &&
+                        selectedCount === limitedRows.length
                     }
                     indeterminate={
-                        selectedRows.length > 0 &&
-                        selectedRows.length < AssignDetails.length
+                        selectedCount > 0 &&
+                        selectedCount < limitedRows.length
                     }
                     onChange={(e) => handleSelectAll(e.target.checked)}
                 />
-            ) : (
-                <Typography fontWeight={700} sx={{ color: isDark ? "#cbd5e1" : "#334155" }}>Action</Typography>
-            ),
+            );
+        },
 
         renderCell: ({ row }) => {
             if (isReallocateMode) {
@@ -104,10 +123,8 @@ export const AllocationColumns = (
                         cursor: "pointer",
                     }}
                 >
-                    <AutoStoriesIcon sx={{
-                        fontSize: 16
-                    }} />
-                    <Typography sx={{ fontSize: 12, fontWeight: 800, color: isDark ? "#fb923c" : "#ff6e20" }}>
+                    <AutoStoriesIcon sx={{ fontSize: 16 }} />
+                    <Typography sx={{ fontSize: 12, fontWeight: 800 }}>
                         View
                     </Typography>
                 </Box>
