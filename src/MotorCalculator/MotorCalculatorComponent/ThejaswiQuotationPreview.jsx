@@ -702,23 +702,155 @@ export default function ThejaswiQuotationPreview({
     };
 
     const Section = ({ title, meta }) => (
-        <Box sx={{ px: 1.4, py: 0.9, bgcolor: formColorCode ?? "#172f65", color: "#fff", display: "flex", justifyContent: "space-between", gap: 1 }}>
-            <Typography sx={{ fontSize: 16, fontWeight: 800, letterSpacing: ".04em", }}>{title}</Typography>
-            {meta && <Typography sx={{ fontSize: 9, color: "#dbeafe" }}>{meta}</Typography>}
+        <Box
+            sx={{
+                px: 1.4,
+                py: 0.9,
+                background: `
+                linear-gradient(
+                    180deg,
+                    rgba(255,255,255,0.28) 0%,
+                    rgba(255,255,255,0.08) 22%,
+                    transparent 50%
+                ),
+                linear-gradient(
+                    135deg,
+                    ${formColorCode ?? "#172f65"} 0%,
+                    ${formColorCode ?? "#172f65"} 55%,
+                    #0b1d42 100%
+                )
+            `,
+                color: "#fff",
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                gap: 1,
+                border: "1px solid rgba(255,255,255,0.22)",
+                borderRadius: "5px",
+                boxShadow: `
+                0 3px 8px rgba(0,0,0,0.22),
+                0 0 12px ${formColorCode ?? "#172f65"}55,
+                inset 0 1px 1px rgba(255,255,255,0.4),
+                inset 0 -2px 4px rgba(0,0,0,0.2)
+            `,
+                position: "relative",
+                overflow: "hidden",
+
+                "&::before": {
+                    content: '""',
+                    position: "absolute",
+                    top: 0,
+                    left: "-50%",
+                    width: "50%",
+                    height: "100%",
+                    background:
+                        "linear-gradient(110deg, transparent, rgba(255,255,255,0.22), transparent)",
+                    transform: "skewX(-20deg)",
+                    pointerEvents: "none",
+                },
+            }}
+        >
+            <Typography sx={{ fontSize: 16, fontWeight: 800, letterSpacing: ".04em", position: "relative" }}>
+                {title}
+            </Typography>
+
+            {meta && (
+                <Typography sx={{ fontSize: 9, color: "#dbeafe", position: "relative" }}>
+                    {meta}
+                </Typography>
+            )}
         </Box>
     );
 
-    const Row = ({ label, value, bold = false, negative = false, note, plain = false }) => (
-        <Box sx={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 2, px: 1.25, py: 0.7, borderBottom: "1px solid #e9edf4" }}>
-            <Box sx={{ minWidth: 0 }}>
-                <Typography sx={{ fontSize: 14.5, color: "#344054", fontWeight: bold ? 800 : 500, }}>{label}</Typography>
-                {note && <Typography sx={{ mt: 0.2, fontSize: 9, color: "#8792a5", }}>{note}</Typography>}
+
+    const Row = ({
+        label,
+        value,
+        bold = false,
+        negative = false,
+        note,
+        plain = false,
+        highlight = false,
+        isIdv = false,
+    }) => (
+        <Box
+            sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-start",
+                gap: 2,
+                px: 1.25,
+                py: 0.7,
+                borderBottom: "1px solid #e9edf4",
+                mt: highlight ? 0.5 : 0,
+
+                background: highlight
+                    ? "linear-gradient(135deg, #fffde7 0%, #fff59d 25%, #f4e946 65%, #e9d52b 100%)"
+                    : "transparent",
+
+                borderRadius: highlight ? "8px" : 0,
+
+                border: highlight
+                    ? "1px solid rgba(225, 190, 20, 0.35)"
+                    : "1px solid transparent",
+
+                boxShadow: highlight
+                    ? "0 3px 10px rgba(218, 190, 30, 0.16), inset 0 1px 2px rgba(255,255,255,0.9), inset 0 -2px 4px rgba(180,150,0,0.12)"
+                    : "none",
+
+                position: "relative",
+                overflow: "hidden",
+                transition: "all 0.25s ease",
+
+                "&::before": highlight
+                    ? {
+                        content: '""',
+                        position: "absolute",
+                        top: 0,
+                        left: 0,
+                        width: "100%",
+                        height: "50%",
+                        background:
+                            "linear-gradient(180deg, rgba(255,255,255,0.55), rgba(255,255,255,0))",
+                        pointerEvents: "none",
+                    }
+                    : {},
+            }}
+        >
+            <Box sx={{ minWidth: 0, position: "relative", zIndex: 1 }}>
+                <Typography
+                    sx={{
+                        fontSize: 14.5,
+                        color: "#344054",
+                        fontWeight: bold ? 800 : 500,
+                    }}
+                >
+                    {label}
+                </Typography>
+
+                {note && (
+                    <Typography sx={{ mt: 0.2, fontSize: 9, color: "#8792a5" }}>
+                        {note}
+                    </Typography>
+                )}
             </Box>
-            <Typography sx={{ whiteSpace: "nowrap", fontWeight: bold ? 800 : 600, color: negative ? "#b42332" : "#172033", fontSize: 14 }}>
-                {negative ? "− " : ""}{plain ? value : money(value)}
+
+            <Typography
+                sx={{
+                    position: "relative",
+                    zIndex: 1,
+                    whiteSpace: "nowrap",
+                    fontWeight: isIdv ? 900 : bold ? 800 : 600,
+                    color: negative ? "#b42332" : "#172033",
+                    fontSize: isIdv ? 19 : 14,
+                }}
+            >
+                {negative ? "− " : ""}
+                {plain ? value : money(value)}
             </Typography>
         </Box>
     );
+
 
     return (
         <Box sx={{ bgcolor: "#eef2f7", p: { xs: 0.5, sm: 2 }, minHeight: "100%" }}>
@@ -805,7 +937,7 @@ export default function ThejaswiQuotationPreview({
                 <Box sx={{ px: { xs: 1.5, sm: 4 }, pb: 2 }}>
                     <Section title="01 / VEHICLE & POLICY DETAILS" />
                     <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", sm: "1fr 1fr" }, border: "1px solid #e9edf4", borderTop: 0 }}>
-                        {vehicleRows.map(([label, value]) => <Box key={label}><Row label={label} value={value} plain /></Box>)}
+                        {vehicleRows.map(([label, value]) => <Box key={label}><Row label={label} value={value} plain isIdv={label === "Insured Declared Value (IDV)"} /></Box>)}
                     </Box>
                 </Box>
 
@@ -821,7 +953,7 @@ export default function ThejaswiQuotationPreview({
                             {/* <Row label="Net Own Damage Premium" value={p.discountedOD} bold /> */}
                             <Divider />
                             {/* <Row label="Selected Add-ons" value={p.addonTotal} /> */}
-                            {p.addons.map((item, index) => <Row key={`${item.id}-${index}`} label={`↳ ${item.label}`} value={item.amount} />)}
+                            {p.addons.map((item, index) => <Row key={`${item.id}-${index}`} highlight={true} label={`↳ ${item.label}`} value={item.amount} />)}
                             <Row label="OD + Add-ons" value={p.discountedOD + p.addonTotal} bold />
                         </Box>
                         <Box sx={{ border: "1px solid #e1e7f0", borderRadius: 1, overflow: "hidden" }}>
@@ -861,12 +993,73 @@ export default function ThejaswiQuotationPreview({
                         {/* {p.taxes.length ? p.taxes.map((item, index) => <Row key={`${item.label}-${item.component}-${index}`} label={item.component ? `${item.label} · ${item.component}` : item.label} value={item.amount} />) : <Row label="Applicable Taxes" value={0} />} */}
                         <Row label="Total GST" value={p.taxTotal} bold />
                     </Box>
-                    <Box sx={{ mt: 1.5, p: { xs: 1.8, sm: 2.2 }, borderRadius: 1.5, background: formColorCode ?? "linear-gradient(110deg,#142958 0%,#214983 100%)", color: "#fff", display: "flex", justifyContent: "space-between", alignItems: "center", gap: 2 }}>
-                        <Box>
-                            <Typography sx={{ fontSize: 12, color: "#dbeafe", fontWeight: 800, letterSpacing: 1, }}>TOTAL PREMIUM PAYABLE</Typography>
-                            <Typography sx={{ mt: 0.5, fontSize: 9, color: "#c2d3ed" }}>Inclusive of applicable taxes</Typography>
+                    <Box
+                        sx={{
+                            mt: 1.5,
+                            p: { xs: 1.8, sm: 2.2 },
+                            borderRadius: 1.5,
+                            background: `
+            linear-gradient(
+                180deg,
+                rgba(255,255,255,0.25) 0%,
+                rgba(255,255,255,0.07) 25%,
+                transparent 55%
+            ),
+            linear-gradient(
+                135deg,
+                ${formColorCode ?? "#172f65"} 0%,
+                ${formColorCode ?? "#172f65"} 55%,
+                #0b1d42 100%
+            )
+        `,
+                            color: "#fff",
+                            display: "flex",
+                            justifyContent: "space-between",
+                            alignItems: "center",
+                            gap: 2,
+                            border: "1px solid rgba(255,255,255,0.25)",
+                            boxShadow: `
+            0 5px 15px ${formColorCode ?? "#172f65"}55,
+            inset 0 1px 2px rgba(255,255,255,0.4),
+            inset 0 -3px 6px rgba(0,0,0,0.22)
+        `,
+                            position: "relative",
+                            overflow: "hidden",
+
+                            "&::before": {
+                                content: '""',
+                                position: "absolute",
+                                top: 0,
+                                left: "-60%",
+                                width: "55%",
+                                height: "100%",
+                                background:
+                                    "linear-gradient(110deg, transparent, rgba(255,255,255,0.2), transparent)",
+                                transform: "skewX(-20deg)",
+                                pointerEvents: "none",
+                            },
+                        }}
+                    >
+                        <Box sx={{ position: "relative" }}>
+                            <Typography sx={{ fontSize: 12, color: "#dbeafe", fontWeight: 800, letterSpacing: 1 }}>
+                                TOTAL PREMIUM PAYABLE
+                            </Typography>
+                            <Typography sx={{ mt: 0.5, fontSize: 9, color: "#c2d3ed" }}>
+                                Inclusive of applicable taxes
+                            </Typography>
                         </Box>
-                        <Typography sx={{ fontSize: { xs: 22, sm: 28 }, fontWeight: 900, whiteSpace: "nowrap" }}>{money(p.total)}</Typography>
+
+                        <Typography
+                            sx={{
+                                position: "relative",
+                                fontSize: { xs: 22, sm: 28 },
+                                fontWeight: 900,
+                                whiteSpace: "nowrap",
+                                textShadow: "0 2px 5px rgba(0,0,0,0.25)",
+                            }}
+                        >
+                            {money(p.total)}
+                        </Typography>
                     </Box>
                     {/* {p.cashback > 0 && <>
                         <Box sx={{ mt: 1, border: "1px solid #b7e4c7", borderRadius: 1, overflow: "hidden" }}>
